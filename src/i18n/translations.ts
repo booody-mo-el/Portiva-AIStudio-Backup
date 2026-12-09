@@ -2,7 +2,7 @@ export type UILanguage = 'en' | 'ar';
 
 export const TRANSLATIONS = {
   en: {
-    brand: 'SkillSpace',
+    brand: 'Portiva',
     nav: {
       capabilities: 'Capabilities',
       templates: 'Templates',
@@ -80,10 +80,10 @@ export const TRANSLATIONS = {
         {
           format: 'JSON',
           title: 'Portable Schema Backup',
-          desc: 'Full portfolio configuration and content schema you can re-import into any SkillSpace browser.',
+          desc: 'Full portfolio configuration and content schema you can re-import into any Portiva browser.',
         },
       ],
-      footerNote: 'SkillSpace Studio — Free open-source client-side portfolio builder.',
+      footerNote: 'Portiva Studio — Free open-source client-side portfolio builder.',
     },
     dashboard: {
       breadcrumb: 'Workspace / Portfolios',
@@ -96,7 +96,7 @@ export const TRANSLATIONS = {
       savedCountLabel: 'Local Portfolios',
       emptyTitle: 'No portfolios match your view',
       emptyBody:
-        'Create a new portfolio from one of our five studio templates or import an existing SkillSpace JSON file.',
+        'Create a new portfolio from one of our five studio templates or import an existing Portiva JSON file.',
       edit: 'Edit',
       preview: 'Preview',
       duplicate: 'Duplicate',
@@ -115,7 +115,7 @@ export const TRANSLATIONS = {
       languageLabel: 'Portfolio Content Language',
       createAction: 'Create & Open Editor',
       importSuccess: 'Portfolio imported into IndexedDB.',
-      importError: 'Could not parse JSON file. Ensure it is a valid SkillSpace export.',
+      importError: 'Could not parse JSON file. Ensure it is a valid Portiva export.',
     },
     editor: {
       backToDashboard: 'Dashboard',
@@ -220,13 +220,13 @@ export const TRANSLATIONS = {
       pdfDesc: 'Opens your browser print dialog formatted for crisp vector PDF output with zero editor chrome.',
       pdfBtn: 'Save as PDF',
       jsonTitle: 'JSON Data Backup',
-      jsonDesc: 'Portable SkillSpace schema you can archive or re-import anytime.',
+      jsonDesc: 'Portable Portiva schema you can archive or re-import anytime.',
       jsonBtn: 'Download JSON',
       close: 'Close',
     },
   },
   ar: {
-    brand: 'SkillSpace',
+    brand: 'Portiva',
     nav: {
       capabilities: 'الإمكانات',
       templates: 'القوالب',
@@ -307,7 +307,7 @@ export const TRANSLATIONS = {
           desc: 'ملف بيانات قياسي يمكنك أرشفته أو استيراده لاحقاً إلى لوحة التحكم.',
         },
       ],
-      footerNote: 'SkillSpace — أداة بناء معارض أعمال مجانية ومفتوحة المصدر تعمل داخل المتصفح.',
+      footerNote: 'Portiva — أداة بناء معارض أعمال مجانية ومفتوحة المصدر تعمل داخل المتصفح.',
     },
     dashboard: {
       breadcrumb: 'مساحة العمل / المعارض',
@@ -338,7 +338,7 @@ export const TRANSLATIONS = {
       languageLabel: 'لغة محتوى المعرض',
       createAction: 'إنشاء وفتح المحرر',
       importSuccess: 'تم استيراد المعرض بنجاح إلى IndexedDB.',
-      importError: 'تعذر قراءة ملف JSON. تأكد من أنه ملف تصدير صالح من SkillSpace.',
+      importError: 'تعذر قراءة ملف JSON. تأكد من أنه ملف تصدير صالح من Portiva.',
     },
     editor: {
       backToDashboard: 'لوحة التحكم',
@@ -443,7 +443,7 @@ export const TRANSLATIONS = {
       pdfDesc: 'يفتح نافذة الطباعة بتنسيق نظيف مخصص لحفظ PDF بدقة عالية.',
       pdfBtn: 'حفظ كـ PDF',
       jsonTitle: 'نسخة JSON احتياطية',
-      jsonDesc: 'ملف بيانات كامل يمكنك أرشفته أو استيراده مجدداً في SkillSpace.',
+      jsonDesc: 'ملف بيانات كامل يمكنك أرشفته أو استيراده مجدداً في Portiva.',
       jsonBtn: 'تنزيل JSON',
       close: 'إغلاق',
     },

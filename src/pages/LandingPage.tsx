@@ -28,6 +28,10 @@ import {
   PreviewViewport,
 } from '../components/templates/PortfolioRenderer';
 import { EditorialFolioHero } from '../components/ui/EditorialFolioHero';
+import {
+  hasSeenPortivaIntro,
+  PortivaIntro,
+} from '../components/ui/PortivaIntro';
 import { useStudio } from '../context/StudioContext';
 import {
   createPortfolioFromTemplate,
@@ -41,6 +45,7 @@ export function LandingPage() {
   const navigate = useNavigate();
   const shouldReduce = useReducedMotion();
 
+  const [showIntro, setShowIntro] = useState<boolean>(() => !hasSeenPortivaIntro());
   const [activeTemplate, setActiveTemplate] = useState<TemplateId>('designer');
   const [previewViewport, setPreviewViewport] = useState<PreviewViewport>('desktop');
   const [activeStage, setActiveStage] = useState<number>(0);
@@ -66,6 +71,7 @@ export function LandingPage() {
 
   return (
     <PageTransition>
+      {showIntro && <PortivaIntro onComplete={() => setShowIntro(false)} />}
       <div className="min-h-screen bg-[#FAF8F4] dark:bg-[#111214] text-[#141518] dark:text-[#F5F3EE] transition-colors duration-200">
         <ReadingProgressRule />
 

@@ -17,6 +17,13 @@ export const TRANSLATIONS = {
       langEn: 'EN',
       langAr: 'العربية',
     },
+    intro: {
+      skip: 'Skip Intro',
+      edition: 'FOLIO EDITION 01 · THE OPEN FOLIO FRAME',
+      stageBLines: ['YOUR WORK.', 'YOUR IDENTITY.', 'YOUR NEXT CHAPTER.'],
+      statement: 'Your work deserves a better frame.',
+      tagline: 'Build Your Identity. Show Your Potential.',
+    },
     landing: {
       kicker: 'Editorial Portfolio Studio',
       heroTitle: 'Your work deserves a better frame.',
@@ -285,6 +292,13 @@ export const TRANSLATIONS = {
       themeDark: 'داكن عميق',
       langEn: 'EN',
       langAr: 'العربية',
+    },
+    intro: {
+      skip: 'تخطي المقدمة',
+      edition: 'الإصدار 01 · إطار المعرض المفتوح',
+      stageBLines: ['أعمالك.', 'هويتك.', 'فصلك القادم.'],
+      statement: 'أعمالك تستحق إطاراً يليق بها.',
+      tagline: 'ابنِ هويتك. أظهر إمكاناتك.',
     },
     landing: {
       kicker: 'استوديو المعارض التحريرية',

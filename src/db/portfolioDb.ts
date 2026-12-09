@@ -2,7 +2,7 @@ import { DBSchema, IDBPDatabase, openDB } from 'idb';
 import { getSeedPortfolios } from '../data/templates';
 import { PortfolioRecord } from '../types/portfolio';
 
-interface SkillSpaceDB extends DBSchema {
+interface PortivaDB extends DBSchema {
   portfolios: {
     key: string;
     value: PortfolioRecord;
@@ -14,14 +14,15 @@ interface SkillSpaceDB extends DBSchema {
   };
 }
 
+// Keep the legacy database name so existing local portfolios remain accessible.
 const DB_NAME = 'skillspace-db';
 const DB_VERSION = 1;
 
-let dbPromise: Promise<IDBPDatabase<SkillSpaceDB>> | null = null;
+let dbPromise: Promise<IDBPDatabase<PortivaDB>> | null = null;
 
-function getDb(): Promise<IDBPDatabase<SkillSpaceDB>> {
+function getDb(): Promise<IDBPDatabase<PortivaDB>> {
   if (!dbPromise) {
-    dbPromise = openDB<SkillSpaceDB>(DB_NAME, DB_VERSION, {
+    dbPromise = openDB<PortivaDB>(DB_NAME, DB_VERSION, {
       upgrade(db) {
         if (!db.objectStoreNames.contains('portfolios')) {
           const store = db.createObjectStore('portfolios', { keyPath: 'id' });

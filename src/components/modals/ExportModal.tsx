@@ -1,0 +1,177 @@
+import React, { useEffect, useState } from 'react';
+import { Archive, Check, FileCode2, FileJson, Printer, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useStudio } from '../../context/StudioContext';
+import { PortfolioRecord } from '../../types/portfolio';
+import {
+  exportPortfolioAsHtml,
+  exportPortfolioAsJson,
+  exportPortfolioAsPdf,
+  exportPortfolioAsZip,
+} from '../../utils/exportPortfolio';
+import { STUDIO_EASE } from '../common/MotionPrimitives';
+
+interface ExportModalProps {
+  portfolio: PortfolioRecord | null;
+  onClose: () => void;
+}
+
+export function ExportModal({ portfolio, onClose }: ExportModalProps) {
+  const { t } = useStudio();
+  const [busyFormat, setBusyFormat] = useState<string | null>(null);
+  const [doneFormat, setDoneFormat] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (portfolio) window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [portfolio, onClose]);
+
+  const runExport = async (format: 'html' | 'zip' | 'pdf' | 'json') => {
+    if (!portfolio) return;
+    setBusyFormat(format);
+    try {
+      if (format === 'html') {
+        await exportPortfolioAsHtml(portfolio);
+      } else if (format === 'zip') {
+        await exportPortfolioAsZip(portfolio);
+      } else if (format === 'json') {
+        exportPortfolioAsJson(portfolio);
+      } else if (format === 'pdf') {
+        onClose();
+        setTimeout(() => exportPortfolioAsPdf(), 180);
+        return;
+      }
+      setDoneFormat(format);
+      setTimeout(() => setDoneFormat(null), 2000);
+    } finally {
+      setBusyFormat(null);
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {portfolio && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 bg-[#0B1220]/60 backdrop-blur-xs flex items-center justify-center p-4 no-print"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.2, ease: STUDIO_EASE }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] text-[#0B1220] dark:text-[#F8FAFC] shadow-2xl overflow-hidden"
+          >
+            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+              <div>
+                <h2 className="text-xl font-bold tracking-tight">{t.exportModal.title}</h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  {t.exportModal.subtitle}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t.exportModal.close}
+                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-4 bg-[#F8FAFC] dark:bg-[#0B1220]/60">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <Printer className="w-4 h-4 text-[#8366F2]" />
+                    <h3 className="font-semibold text-sm">{t.exportModal.pdfTitle}</h3>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {t.exportModal.pdfDesc}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => runExport('pdf')}
+                  className="w-full py-2 px-4 rounded-lg text-xs font-semibold bg-[#8366F2] text-white hover:bg-[#7152EC] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  {t.exportModal.pdfBtn}
+                </button>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-4 bg-[#F8FAFC] dark:bg-[#0B1220]/60">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <FileCode2 className="w-4 h-4 text-[#477BFF]" />
+                    <h3 className="font-semibold text-sm">{t.exportModal.htmlTitle}</h3>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {t.exportModal.htmlDesc}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={busyFormat === 'html'}
+                  onClick={() => runExport('html')}
+                  className="w-full py-2 px-4 rounded-lg text-xs font-semibold bg-[#477BFF] text-white hover:bg-[#3668EB] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                >
+                  {doneFormat === 'html' && <Check className="w-3.5 h-3.5" />}
+                  {t.exportModal.htmlBtn}
+                </button>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-4 bg-[#F8FAFC] dark:bg-[#0B1220]/60">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <Archive className="w-4 h-4 text-[#32B5FF]" />
+                    <h3 className="font-semibold text-sm">{t.exportModal.zipTitle}</h3>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {t.exportModal.zipDesc}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={busyFormat === 'zip'}
+                  onClick={() => runExport('zip')}
+                  className="w-full py-2 px-4 rounded-lg text-xs font-semibold bg-[#0B1220] dark:bg-white text-white dark:text-[#0B1220] hover:opacity-90 transition-opacity cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                >
+                  {doneFormat === 'zip' && <Check className="w-3.5 h-3.5" />}
+                  {busyFormat === 'zip' ? '...' : t.exportModal.zipBtn}
+                </button>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-4 bg-[#F8FAFC] dark:bg-[#0B1220]/60">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <FileJson className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+                    <h3 className="font-semibold text-sm">{t.exportModal.jsonTitle}</h3>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {t.exportModal.jsonDesc}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => runExport('json')}
+                  className="w-full py-2 px-4 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                >
+                  {doneFormat === 'json' && <Check className="w-3.5 h-3.5" />}
+                  {t.exportModal.jsonBtn}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

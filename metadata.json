@@ -1,6 +1,8 @@
 {
-  "name": "SkillSpace",
-  "description": "A studio-grade portfolio builder SaaS with five customizable templates, live responsive preview, English/Arabic RTL support, IndexedDB autosave, and PDF, HTML, ZIP, and JSON export.",
+  "name": "Portiva",
+  "description": "An immersive portfolio creation studio with interactive 3D, five customizable templates, live responsive preview, bilingual Arabic/English support, local autosave, and flexible exports.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

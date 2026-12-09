@@ -7,7 +7,7 @@ function slugify(value: string): string {
     .trim()
     .replace(/[^a-z0-9\u0600-\u06FF]+/g, '-')
     .replace(/^-+|-+$/g, '');
-  return cleaned || 'skillspace-portfolio';
+  return cleaned || 'portiva-portfolio';
 }
 
 function escapeHtml(value: string): string {
@@ -51,23 +51,23 @@ async function resolveImageToDataUrlOrKeep(src: string): Promise<string> {
 function buildPortfolioStyles(portfolio: PortfolioRecord): string {
   const { customization, template, language } = portfolio;
   const isDark = customization.themeMode === 'dark';
-  const bg = isDark ? '#0B1220' : '#F8FAFC';
-  const surface = isDark ? '#111A2E' : '#FFFFFF';
-  const border = isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(15, 23, 42, 0.1)';
-  const text = isDark ? '#F8FAFC' : '#0B1220';
-  const muted = isDark ? '#94A3B8' : '#475569';
+  const bg = isDark ? '#111214' : '#FAF8F4';
+  const surface = isDark ? '#191B1F' : '#FFFFFF';
+  const border = isDark ? '#2C3037' : '#E2DFD7';
+  const text = isDark ? '#F5F3EE' : '#141518';
+  const muted = isDark ? '#A3A6AE' : '#4B5058';
 
   const fontStack =
     language === 'ar' || customization.fontPreset === 'arabic-modern'
-      ? "'IBM Plex Sans Arabic', 'Manrope', sans-serif"
+      ? "'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif"
       : customization.fontPreset === 'editorial'
       ? "'Playfair Display', Georgia, serif"
-      : "'Manrope', 'IBM Plex Sans Arabic', sans-serif";
+      : "'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif";
 
   const bodyFont =
     language === 'ar'
-      ? "'IBM Plex Sans Arabic', 'Manrope', sans-serif"
-      : "'Manrope', 'IBM Plex Sans Arabic', sans-serif";
+      ? "'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif"
+      : "'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif";
 
   const padY =
     customization.density === 'compact'
@@ -324,7 +324,7 @@ body {
 }
 @media print {
   @page { size: A4; margin: 12mm; }
-  body { background: #ffffff; color: #0B1220; }
+  body { background: #ffffff; color: #141518; }
   .card, .row-item, .skill-box, .contact-item { break-inside: avoid; }
 }
 `.trim();
@@ -574,7 +574,7 @@ export async function exportPortfolioAsHtml(portfolio: PortfolioRecord): Promise
   <title>${escapeHtml(hydrated.personal.fullName)} — ${escapeHtml(hydrated.personal.role)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>${css}</style>
 </head>
 <body>
@@ -634,7 +634,7 @@ export async function exportPortfolioAsZip(portfolio: PortfolioRecord): Promise<
   <title>${escapeHtml(hydrated.personal.fullName)} — ${escapeHtml(hydrated.personal.role)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -644,7 +644,7 @@ ${body}
 
   const readme = `# ${portfolio.personal.fullName} — Portfolio
 
-Generated with SkillSpace Portfolio Studio.
+Generated with Portiva Editorial Studio.
 
 ## Included Files
 - \`index.html\` — Semantic responsive HTML5 entry point (${portfolio.language.toUpperCase()} / ${
@@ -652,7 +652,7 @@ Generated with SkillSpace Portfolio Studio.
   })
 - \`styles.css\` — Standalone CSS design system
 - \`assets/\` — Extracted media files
-- \`portfolio.json\` — Portable SkillSpace data backup
+- \`portfolio.json\` — Portable Portiva data archive
 
 ## Deploy
 Upload this folder to GitHub Pages, Netlify Drop, Vercel, or any static web host.

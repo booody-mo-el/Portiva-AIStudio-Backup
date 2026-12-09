@@ -35,8 +35,8 @@ export const TEMPLATE_CATALOG: TemplateMetadata[] = [
       'Structured engineering monograph with tabular technical specs, categorized skill matrix, and architecture project cards.',
     descriptionAr:
       'تصميم هندسي منظم يبرز المواصفات التقنية، ومصفوفة المهارات المصنفة، وبطاقات المشاريع المعمارية.',
-    defaultAccent: '#477BFF',
-    defaultSecondary: '#32B5FF',
+    defaultAccent: '#C83E26',
+    defaultSecondary: '#4B5058',
     defaultThemeMode: 'dark',
     defaultFontPreset: 'mono-tech',
     defaultHeroAlignment: 'split',
@@ -51,8 +51,8 @@ export const TEMPLATE_CATALOG: TemplateMetadata[] = [
       'Gallery-first editorial layout with generous whitespace, interactive project lightbox previews, and serif/sans pairing.',
     descriptionAr:
       'تخطيط تحريري يضع الأعمال البصرية في الواجهة مع مساحات بيضاء متوازنة ومعرض تفاعلي للمشاريع.',
-    defaultAccent: '#8366F2',
-    defaultSecondary: '#477BFF',
+    defaultAccent: '#C83E26',
+    defaultSecondary: '#141518',
     defaultThemeMode: 'light',
     defaultFontPreset: 'editorial',
     defaultHeroAlignment: 'split',
@@ -67,8 +67,8 @@ export const TEMPLATE_CATALOG: TemplateMetadata[] = [
       'Achievement-oriented layout highlighting academic background, capstone builds, honors, and internship readiness.',
     descriptionAr:
       'تخطيط يركز على الإنجاز الأكاديمي، ومشاريع التخرج، والمنح والتدريب العملي بوضوح.',
-    defaultAccent: '#32B5FF',
-    defaultSecondary: '#477BFF',
+    defaultAccent: '#14332B',
+    defaultSecondary: '#4B5058',
     defaultThemeMode: 'light',
     defaultFontPreset: 'manrope',
     defaultHeroAlignment: 'split',
@@ -83,8 +83,8 @@ export const TEMPLATE_CATALOG: TemplateMetadata[] = [
       'Conversion-oriented consultant showcase with numbered service offerings, client outcomes, and direct inquiry block.',
     descriptionAr:
       'واجهة استشارية تبرز الخدمات المرقّمة، ونتائج العملاء الموثقة، وقسم التواصل المباشر.',
-    defaultAccent: '#8366F2',
-    defaultSecondary: '#32B5FF',
+    defaultAccent: '#E65A41',
+    defaultSecondary: '#4B5058',
     defaultThemeMode: 'dark',
     defaultFontPreset: 'manrope',
     defaultHeroAlignment: 'centered',
@@ -99,8 +99,8 @@ export const TEMPLATE_CATALOG: TemplateMetadata[] = [
       'Swiss grid typography with hairline dividers, two-column index reading rhythm, and crisp print-ready proportions.',
     descriptionAr:
       'شبكة سويسرية نقية بخطوط فاصلة دقيقة وتوزيع عمودي مريح للقراءة والطباعة.',
-    defaultAccent: '#0B1220',
-    defaultSecondary: '#477BFF',
+    defaultAccent: '#141518',
+    defaultSecondary: '#4B5058',
     defaultThemeMode: 'light',
     defaultFontPreset: 'manrope',
     defaultHeroAlignment: 'minimal',
@@ -108,13 +108,13 @@ export const TEMPLATE_CATALOG: TemplateMetadata[] = [
 ];
 
 export const ACCENT_PRESETS = [
-  { name: 'Electric Violet', hex: '#8366F2' },
-  { name: 'Cobalt Blue', hex: '#477BFF' },
-  { name: 'Sky Cyan', hex: '#32B5FF' },
-  { name: 'Obsidian Ink', hex: '#0B1220' },
-  { name: 'Forest Emerald', hex: '#10B981' },
-  { name: 'Amber Ochre', hex: '#D97706' },
-  { name: 'Studio Crimson', hex: '#E11D48' },
+  { name: 'Signal Vermilion', hex: '#C83E26' },
+  { name: 'Coral Vermilion', hex: '#E65A41' },
+  { name: 'Editorial Ink', hex: '#141518' },
+  { name: 'Slate Pewter', hex: '#4B5058' },
+  { name: 'Deep Cypress', hex: '#14332B' },
+  { name: 'Burnished Brass', hex: '#9C6411' },
+  { name: 'Mineral Teal', hex: '#0D5B62' },
 ];
 
 function uid(prefix: string): string {
@@ -260,13 +260,13 @@ export function createPortfolioFromTemplate(
         },
       ],
       contact: {
-        email: 'hello@skillspace.studio',
+        email: 'hello@portiva.studio',
         phone: '+971 50 482 1900',
-        website: 'https://skillspace.studio',
-        github: 'https://github.com/skillspace',
-        linkedin: 'https://linkedin.com/in/skillspace',
-        dribbble: 'https://dribbble.com/skillspace',
-        twitter: 'https://x.com/skillspace',
+        website: 'https://portiva.studio',
+        github: 'https://github.com/portiva',
+        linkedin: 'https://linkedin.com/in/portiva',
+        dribbble: 'https://dribbble.com/portiva',
+        twitter: 'https://x.com/portiva',
         ctaLabel: 'تواصل لبدء مشروع جديد',
       },
       customization: {
@@ -444,13 +444,13 @@ export function createPortfolioFromTemplate(
       },
     ],
     contact: {
-      email: 'hello@skillspace.studio',
+      email: 'hello@portiva.studio',
       phone: '+44 20 7946 0821',
-      website: 'https://skillspace.studio',
-      github: 'https://github.com/skillspace',
-      linkedin: 'https://linkedin.com/in/skillspace',
-      dribbble: 'https://dribbble.com/skillspace',
-      twitter: 'https://x.com/skillspace',
+      website: 'https://portiva.studio',
+      github: 'https://github.com/portiva',
+      linkedin: 'https://linkedin.com/in/portiva',
+      dribbble: 'https://dribbble.com/portiva',
+      twitter: 'https://x.com/portiva',
       ctaLabel: 'Start a Conversation',
     },
     customization: {

@@ -14,7 +14,7 @@ export function StudioImage({
   alt,
   className = '',
   fallbackLabel,
-  accentColor = '#8366F2',
+  accentColor = '#C83E26',
 }: StudioImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -23,12 +23,12 @@ export function StudioImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 select-none overflow-hidden ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-[#F2EFE9] dark:bg-[#22252A] text-[#4B5058] dark:text-[#A3A6AE] select-none overflow-hidden ${className}`}
         style={{
-          backgroundImage: `radial-gradient(circle at 20% 20%, ${accentColor}18, transparent 60%)`,
+          backgroundImage: `radial-gradient(circle at 20% 20%, ${accentColor}1A, transparent 60%)`,
         }}
       >
-        <Layers className="w-6 h-6 opacity-60" style={{ color: accentColor }} />
+        <Layers className="w-6 h-6 opacity-70" style={{ color: accentColor }} />
         {fallbackLabel && (
           <span className="text-xs font-medium px-3 text-center truncate max-w-full">
             {fallbackLabel}

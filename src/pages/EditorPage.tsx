@@ -118,7 +118,7 @@ export function EditorPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1220] text-sm text-slate-500">
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF8F4] dark:bg-[#111214] text-sm text-[#4B5058] dark:text-[#A3A6AE]">
         Loading studio...
       </div>
     );
@@ -126,11 +126,11 @@ export function EditorPage() {
 
   if (!portfolio) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0B1220] dark:text-[#F8FAFC] p-6">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#FAF8F4] dark:bg-[#111214] text-[#141518] dark:text-[#F5F3EE] p-6">
         <p className="text-base font-semibold">Portfolio not found in IndexedDB.</p>
         <Link
           to="/dashboard"
-          className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#8366F2] text-white"
+          className="px-4 py-2 rounded-md text-sm font-semibold bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214]"
         >
           {t.editor.backToDashboard}
         </Link>
@@ -204,19 +204,19 @@ export function EditorPage() {
   };
 
   const inputClass =
-    'w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#0B1220] text-sm text-[#0B1220] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#8366F2]';
+    'w-full px-3 py-2 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FAF8F4] dark:bg-[#111214] text-sm text-[#141518] dark:text-[#F5F3EE] focus:outline-none focus:ring-2 focus:ring-[#C83E26] dark:focus:ring-[#E65A41]';
   const labelClass =
-    'block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5';
+    'block text-xs font-semibold text-[#4B5058] dark:text-[#A3A6AE] mb-1.5';
 
   return (
     <PageTransition>
-      <div className="h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0B1220] dark:text-[#F8FAFC] overflow-hidden no-print">
+      <div className="h-screen flex flex-col bg-[#FAF8F4] dark:bg-[#111214] text-[#141518] dark:text-[#F5F3EE] overflow-hidden no-print">
         {/* Top Studio Toolbar */}
-        <header className="shrink-0 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] px-4 py-2.5 flex items-center justify-between gap-4 overflow-x-auto">
+        <header className="shrink-0 border-b border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] px-4 py-2.5 flex items-center justify-between gap-4 overflow-x-auto">
           <div className="flex items-center gap-3 min-w-0">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
               {t.editor.backToDashboard}
@@ -229,17 +229,17 @@ export function EditorPage() {
                 updatePortfolio((p) => ({ ...p, title: e.target.value }))
               }
               aria-label="Portfolio title"
-              className="text-sm font-bold bg-transparent border border-transparent hover:border-slate-200 dark:hover:border-slate-700 focus:border-[#8366F2] rounded-md px-2 py-1 focus:outline-none min-w-[160px] max-w-[260px] truncate"
+              className="text-sm font-bold bg-transparent border border-transparent hover:border-[#E2DFD7] dark:hover:border-[#2C3037] focus:border-[#C83E26] dark:focus:border-[#E65A41] rounded px-2 py-1 focus:outline-none min-w-[160px] max-w-[260px] truncate"
             />
 
-            <span className="hidden xl:inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
-              <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span className="hidden xl:inline-flex items-center gap-1.5 text-xs text-[#4B5058] dark:text-[#A3A6AE] whitespace-nowrap shrink-0">
+              <Check className="w-3.5 h-3.5 text-[#1D6F42] dark:text-[#3FB973]" />
               {saveStatus === 'saving' ? t.editor.saving : t.editor.saved}
             </span>
           </div>
 
           {/* Center Responsive Viewport Controls */}
-          <div className="hidden lg:flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0B1220] border border-slate-200 dark:border-slate-800 shrink-0">
+          <div className="hidden lg:flex items-center gap-1 p-1 rounded-md bg-[#F2EFE9] dark:bg-[#111214] border border-[#E2DFD7] dark:border-[#2C3037] shrink-0">
             {(
               [
                 { key: 'desktop', icon: Monitor, label: t.editor.viewportDesktop },
@@ -254,17 +254,17 @@ export function EditorPage() {
                   key={vp.key}
                   type="button"
                   onClick={() => setViewport(vp.key)}
-                  className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'text-[#0B1220] dark:text-white'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-[#0B1220] dark:hover:text-white'
+                      ? 'text-[#141518] dark:text-[#F5F3EE]'
+                      : 'text-[#4B5058] dark:text-[#A3A6AE] hover:text-[#141518] dark:hover:text-[#F5F3EE]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="editor-viewport-tab"
                       transition={{ duration: 0.18, ease: STUDIO_EASE }}
-                      className="absolute inset-0 rounded-md bg-white dark:bg-[#1E293B] shadow-xs"
+                      className="absolute inset-0 rounded bg-[#FFFFFF] dark:bg-[#22252A]"
                     />
                   )}
                   <Icon className="w-3.5 h-3.5 relative z-10" />
@@ -285,9 +285,9 @@ export function EditorPage() {
                 }))
               }
               title={t.editor.portfolioLang}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer whitespace-nowrap"
             >
-              <Globe className="w-3.5 h-3.5 text-[#477BFF]" />
+              <Globe className="w-3.5 h-3.5 text-[#C83E26] dark:text-[#E65A41]" />
               {portfolio.language === 'en' ? 'EN (LTR)' : 'AR (RTL)'}
             </button>
 
@@ -295,18 +295,18 @@ export function EditorPage() {
               type="button"
               onClick={toggleTheme}
               title="Toggle Studio Theme"
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="p-2 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer"
             >
               {theme === 'dark' ? (
-                <Sun className="w-3.5 h-3.5 text-[#32B5FF]" />
+                <Sun className="w-3.5 h-3.5 text-[#E65A41]" />
               ) : (
-                <Moon className="w-3.5 h-3.5 text-[#8366F2]" />
+                <Moon className="w-3.5 h-3.5 text-[#141518]" />
               )}
             </button>
 
             <Link
               to={`/preview/${portfolio.id}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] whitespace-nowrap"
             >
               <Eye className="w-3.5 h-3.5" />
               {t.editor.previewMode}
@@ -315,7 +315,7 @@ export function EditorPage() {
             <button
               type="button"
               onClick={() => setExportOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#8366F2] text-white text-xs font-semibold hover:bg-[#7152EC] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               {t.editor.exportBtn}
@@ -324,14 +324,14 @@ export function EditorPage() {
         </header>
 
         {/* Mobile Pane Switcher */}
-        <div className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] px-4 py-2 grid grid-cols-2 gap-2">
+        <div className="lg:hidden border-b border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] px-4 py-2 grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => setMobilePane('editor')}
-            className={`py-2 rounded-lg text-xs font-semibold cursor-pointer ${
+            className={`py-2 rounded-md text-xs font-semibold cursor-pointer ${
               mobilePane === 'editor'
-                ? 'bg-[#8366F2] text-white'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                ? 'bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214]'
+                : 'bg-[#F2EFE9] dark:bg-[#22252A] text-[#4B5058] dark:text-[#A3A6AE]'
             }`}
           >
             Editor
@@ -339,10 +339,10 @@ export function EditorPage() {
           <button
             type="button"
             onClick={() => setMobilePane('preview')}
-            className={`py-2 rounded-lg text-xs font-semibold cursor-pointer ${
+            className={`py-2 rounded-md text-xs font-semibold cursor-pointer ${
               mobilePane === 'preview'
-                ? 'bg-[#8366F2] text-white'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                ? 'bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214]'
+                : 'bg-[#F2EFE9] dark:bg-[#22252A] text-[#4B5058] dark:text-[#A3A6AE]'
             }`}
           >
             {t.editor.previewMode}
@@ -353,12 +353,12 @@ export function EditorPage() {
         <div className="flex-1 min-h-0 flex overflow-hidden">
           {/* Left Editor Inspector */}
           <aside
-            className={`w-full lg:w-[440px] xl:w-[470px] shrink-0 border-e border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] flex flex-col min-h-0 ${
+            className={`w-full lg:w-[440px] xl:w-[470px] shrink-0 border-e border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] flex flex-col min-h-0 ${
               mobilePane === 'preview' ? 'hidden lg:flex' : 'flex'
             }`}
           >
             {/* Section Tabs */}
-            <div className="px-3 pt-3 pb-2 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1 overflow-x-auto shrink-0">
+            <div className="px-3 pt-3 pb-2 border-b border-[#E2DFD7] dark:border-[#2C3037] flex items-center gap-1 overflow-x-auto shrink-0">
               {tabs.map((tab) => {
                 const active = activeTab === tab.key;
                 return (
@@ -366,17 +366,17 @@ export function EditorPage() {
                     key={tab.key}
                     type="button"
                     onClick={() => setActiveTab(tab.key)}
-                    className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`relative px-3 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       active
-                        ? 'text-white'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-[#0B1220] dark:hover:text-white'
+                        ? 'text-white dark:text-[#111214]'
+                        : 'text-[#4B5058] dark:text-[#A3A6AE] hover:text-[#141518] dark:hover:text-[#F5F3EE]'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="editor-inspector-tab"
                         transition={{ duration: 0.18, ease: STUDIO_EASE }}
-                        className="absolute inset-0 rounded-lg bg-[#477BFF]"
+                        className="absolute inset-0 rounded bg-[#141518] dark:bg-[#F5F3EE]"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -390,7 +390,7 @@ export function EditorPage() {
               {activeTab === 'personal' && (
                 <div className="space-y-4">
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0">
+                    <div className="w-16 h-16 rounded-md overflow-hidden border border-[#E2DFD7] dark:border-[#2C3037] shrink-0">
                       <StudioImage
                         src={portfolio.personal.avatarUrl}
                         alt={portfolio.personal.fullName}
@@ -400,7 +400,7 @@ export function EditorPage() {
                     </div>
                     <div className="space-y-2 flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer">
                           <Upload className="w-3.5 h-3.5" />
                           {t.editor.personal.uploadImage}
                           <input
@@ -421,7 +421,7 @@ export function EditorPage() {
                               },
                             }))
                           }
-                          className="px-2.5 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-md text-xs border border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer"
                         >
                           Preset 1
                         </button>
@@ -436,7 +436,7 @@ export function EditorPage() {
                               },
                             }))
                           }
-                          className="px-2.5 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-md text-xs border border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer"
                         >
                           Preset 2
                         </button>
@@ -579,14 +579,14 @@ export function EditorPage() {
                         ],
                       }))
                     }
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#8366F2] text-white text-xs font-semibold hover:bg-[#7152EC] transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-md bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214] text-xs font-semibold hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     {t.editor.projects.add}
                   </button>
 
                   {portfolio.projects.length === 0 && (
-                    <p className="text-xs text-slate-500 text-center py-6">
+                    <p className="text-xs text-[#4B5058] dark:text-[#A3A6AE] text-center py-6">
                       {t.editor.projects.empty}
                     </p>
                   )}
@@ -594,10 +594,10 @@ export function EditorPage() {
                   {portfolio.projects.map((pr, idx) => (
                     <div
                       key={pr.id}
-                      className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 bg-[#F8FAFC]/60 dark:bg-[#0B1220]/50"
+                      className="rounded-md border border-[#E2DFD7] dark:border-[#2C3037] p-4 space-y-3 bg-[#FAF8F4] dark:bg-[#111214]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-mono font-bold text-[#477BFF]">
+                        <span className="text-xs font-mono font-bold text-[#C83E26] dark:text-[#E65A41] tabular-nums">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <div className="flex items-center gap-1">
@@ -609,7 +609,7 @@ export function EditorPage() {
                                 projects: moveItem(p.projects, idx, -1),
                               }))
                             }
-                            className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                            className="p-1.5 rounded hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer"
                           >
                             <ArrowUp className="w-3.5 h-3.5" />
                           </button>
@@ -621,7 +621,7 @@ export function EditorPage() {
                                 projects: moveItem(p.projects, idx, 1),
                               }))
                             }
-                            className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                            className="p-1.5 rounded hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer"
                           >
                             <ArrowDown className="w-3.5 h-3.5" />
                           </button>
@@ -633,7 +633,7 @@ export function EditorPage() {
                                 projects: p.projects.filter((item) => item.id !== pr.id),
                               }))
                             }
-                            className="p-1.5 rounded text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                            className="p-1.5 rounded text-[#B42318] dark:text-[#F06459] hover:bg-[#B42318]/10 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -729,7 +729,7 @@ export function EditorPage() {
                       <div>
                         <label className={labelClass}>{t.editor.projects.imageUrl}</label>
                         <div className="flex flex-wrap items-center gap-2">
-                          <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                          <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer">
                             <Upload className="w-3.5 h-3.5" />
                             {t.editor.projects.uploadCover}
                             <input
@@ -755,7 +755,7 @@ export function EditorPage() {
                                   ),
                                 }))
                               }
-                              className="px-2 py-1 rounded text-[11px] border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                              className="px-2 py-1 rounded text-[11px] border border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer"
                             >
                               {preset.label}
                             </button>
@@ -845,7 +845,7 @@ export function EditorPage() {
                         ],
                       }))
                     }
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#8366F2] text-white text-xs font-semibold hover:bg-[#7152EC] transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-md bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214] text-xs font-semibold hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     {t.editor.skills.add}
@@ -854,7 +854,7 @@ export function EditorPage() {
                   {portfolio.skills.map((sk) => (
                     <div
                       key={sk.id}
-                      className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 bg-[#F8FAFC]/60 dark:bg-[#0B1220]/50"
+                      className="rounded-md border border-[#E2DFD7] dark:border-[#2C3037] p-4 space-y-3 bg-[#FAF8F4] dark:bg-[#111214]"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <input
@@ -879,7 +879,7 @@ export function EditorPage() {
                               skills: p.skills.filter((item) => item.id !== sk.id),
                             }))
                           }
-                          className="p-2 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer shrink-0"
+                          className="p-2 rounded-md text-[#B42318] dark:text-[#F06459] hover:bg-[#B42318]/10 cursor-pointer shrink-0"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -921,7 +921,7 @@ export function EditorPage() {
                                 ),
                               }))
                             }
-                            className="w-full accent-[#8366F2]"
+                            className="w-full accent-[#C83E26] dark:accent-[#E65A41]"
                           />
                         </div>
                       </div>
@@ -950,7 +950,7 @@ export function EditorPage() {
                         ],
                       }))
                     }
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#8366F2] text-white text-xs font-semibold hover:bg-[#7152EC] transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-md bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214] text-xs font-semibold hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     {t.editor.experience.add}
@@ -959,10 +959,10 @@ export function EditorPage() {
                   {portfolio.experience.map((ex, idx) => (
                     <div
                       key={ex.id}
-                      className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 bg-[#F8FAFC]/60 dark:bg-[#0B1220]/50"
+                      className="rounded-md border border-[#E2DFD7] dark:border-[#2C3037] p-4 space-y-3 bg-[#FAF8F4] dark:bg-[#111214]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-mono font-bold text-[#477BFF]">
+                        <span className="text-xs font-mono font-bold text-[#C83E26] dark:text-[#E65A41] tabular-nums">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <button
@@ -973,7 +973,7 @@ export function EditorPage() {
                               experience: p.experience.filter((item) => item.id !== ex.id),
                             }))
                           }
-                          className="p-1.5 rounded text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                          className="p-1.5 rounded text-[#B42318] dark:text-[#F06459] hover:bg-[#B42318]/10 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1093,7 +1093,7 @@ export function EditorPage() {
                         ],
                       }))
                     }
-                    className="w-full py-2.5 px-4 rounded-lg bg-[#8366F2] text-white text-xs font-semibold hover:bg-[#7152EC] transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-md bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214] text-xs font-semibold hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     {t.editor.education.add}
@@ -1102,7 +1102,7 @@ export function EditorPage() {
                   {portfolio.education.map((ed) => (
                     <div
                       key={ed.id}
-                      className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3 bg-[#F8FAFC]/60 dark:bg-[#0B1220]/50"
+                      className="rounded-md border border-[#E2DFD7] dark:border-[#2C3037] p-4 space-y-3 bg-[#FAF8F4] dark:bg-[#111214]"
                     >
                       <div className="flex justify-end">
                         <button
@@ -1113,7 +1113,7 @@ export function EditorPage() {
                               education: p.education.filter((item) => item.id !== ed.id),
                             }))
                           }
-                          className="p-1.5 rounded text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                          className="p-1.5 rounded text-[#B42318] dark:text-[#F06459] hover:bg-[#B42318]/10 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1241,14 +1241,14 @@ export function EditorPage() {
                                 template: tpl.id as TemplateId,
                               }))
                             }
-                            className={`text-start px-3.5 py-2.5 rounded-lg border text-xs transition-colors cursor-pointer flex items-center justify-between ${
+                            className={`text-start px-3.5 py-2.5 rounded-md border text-xs transition-colors cursor-pointer flex items-center justify-between ${
                               active
-                                ? 'border-[#8366F2] bg-[#8366F2]/10 font-bold text-[#8366F2]'
-                                : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                                ? 'border-[#C83E26] dark:border-[#E65A41] bg-[#F2EFE9] dark:bg-[#22252A] font-bold text-[#C83E26] dark:text-[#E65A41]'
+                                : 'border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9]/70 dark:hover:bg-[#22252A]/60'
                             }`}
                           >
                             <span>{uiLang === 'ar' ? tpl.nameAr : tpl.name}</span>
-                            <span className="opacity-70 font-normal">
+                            <span className="opacity-75 font-normal">
                               {uiLang === 'ar' ? tpl.audienceAr : tpl.audience}
                             </span>
                           </button>
@@ -1260,7 +1260,7 @@ export function EditorPage() {
                   {/* Surface Mode */}
                   <div>
                     <label className={labelClass}>{t.editor.design.themeMode}</label>
-                    <div className="grid grid-cols-2 gap-2 p-1 rounded-lg bg-slate-100 dark:bg-[#0B1220]">
+                    <div className="grid grid-cols-2 gap-2 p-1 rounded-md bg-[#F2EFE9] dark:bg-[#111214]">
                       {(['light', 'dark'] as const).map((mode) => (
                         <button
                           key={mode}
@@ -1271,10 +1271,10 @@ export function EditorPage() {
                               customization: { ...p.customization, themeMode: mode },
                             }))
                           }
-                          className={`py-2 rounded-md text-xs font-semibold capitalize cursor-pointer ${
+                          className={`py-2 rounded text-xs font-semibold capitalize cursor-pointer ${
                             portfolio.customization.themeMode === mode
-                              ? 'bg-white dark:bg-[#1E293B] text-[#0B1220] dark:text-white shadow-xs'
-                              : 'text-slate-500 dark:text-slate-400'
+                              ? 'bg-[#FFFFFF] dark:bg-[#22252A] text-[#141518] dark:text-[#F5F3EE]'
+                              : 'text-[#4B5058] dark:text-[#A3A6AE]'
                           }`}
                         >
                           {mode === 'light' ? t.controls.themeLight : t.controls.themeDark}
@@ -1305,9 +1305,9 @@ export function EditorPage() {
                                 },
                               }))
                             }
-                            className={`w-7 h-7 rounded-lg border-2 cursor-pointer transition-transform hover:scale-105 ${
+                            className={`w-7 h-7 rounded border-2 cursor-pointer transition-transform hover:scale-105 ${
                               selected
-                                ? 'border-[#0B1220] dark:border-white scale-105'
+                                ? 'border-[#141518] dark:border-[#F5F3EE] scale-105'
                                 : 'border-transparent'
                             }`}
                             style={{ backgroundColor: swatch.hex }}
@@ -1326,7 +1326,7 @@ export function EditorPage() {
                             },
                           }))
                         }
-                        className="w-8 h-7 rounded cursor-pointer border border-slate-200 dark:border-slate-700 bg-transparent"
+                        className="w-8 h-7 rounded cursor-pointer border border-[#E2DFD7] dark:border-[#2C3037] bg-transparent"
                       />
                     </div>
                   </div>
@@ -1347,9 +1347,9 @@ export function EditorPage() {
                       }
                       className={inputClass}
                     >
-                      <option value="manrope">Manrope Geometric Sans</option>
-                      <option value="editorial">Playfair Display + Manrope</option>
-                      <option value="mono-tech">Manrope + JetBrains Mono</option>
+                      <option value="manrope">Plus Jakarta Sans</option>
+                      <option value="editorial">Playfair Display + Plus Jakarta Sans</option>
+                      <option value="mono-tech">Plus Jakarta Sans + JetBrains Mono</option>
                       <option value="arabic-modern">IBM Plex Sans Arabic</option>
                     </select>
                   </div>
@@ -1402,7 +1402,7 @@ export function EditorPage() {
                   <div className="grid grid-cols-2 gap-3 items-end">
                     <div>
                       <label className={labelClass}>{t.editor.design.projectColumns}</label>
-                      <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0B1220]">
+                      <div className="grid grid-cols-3 gap-1 p-1 rounded-md bg-[#F2EFE9] dark:bg-[#111214]">
                         {([1, 2, 3] as const).map((cols) => (
                           <button
                             key={cols}
@@ -1418,8 +1418,8 @@ export function EditorPage() {
                             }
                             className={`py-1.5 rounded text-xs font-semibold tabular-nums cursor-pointer ${
                               portfolio.customization.projectColumns === cols
-                                ? 'bg-white dark:bg-[#1E293B] shadow-xs'
-                                : 'text-slate-500'
+                                ? 'bg-[#FFFFFF] dark:bg-[#22252A] text-[#141518] dark:text-[#F5F3EE]'
+                                : 'text-[#4B5058] dark:text-[#A3A6AE]'
                             }`}
                           >
                             {cols}
@@ -1439,10 +1439,10 @@ export function EditorPage() {
                           },
                         }))
                       }
-                      className={`py-2 px-3 rounded-lg border text-xs font-semibold cursor-pointer ${
+                      className={`py-2 px-3 rounded-md border text-xs font-semibold cursor-pointer ${
                         portfolio.customization.showAvatar
-                          ? 'border-[#8366F2] text-[#8366F2] bg-[#8366F2]/10'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-500'
+                          ? 'border-[#C83E26] dark:border-[#E65A41] text-[#C83E26] dark:text-[#E65A41] bg-[#F2EFE9] dark:bg-[#22252A]'
+                          : 'border-[#E2DFD7] dark:border-[#2C3037] text-[#4B5058] dark:text-[#A3A6AE]'
                       }`}
                     >
                       {t.editor.design.showAvatar}
@@ -1458,7 +1458,7 @@ export function EditorPage() {
                         return (
                           <div
                             key={sec}
-                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0B1220]"
+                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FAF8F4] dark:bg-[#111214]"
                           >
                             <span className="text-xs font-semibold">
                               {sectionNames[sec]}
@@ -1479,7 +1479,7 @@ export function EditorPage() {
                                     },
                                   }))
                                 }
-                                className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                                className="p-1 rounded hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer"
                               >
                                 <ArrowUp className="w-3.5 h-3.5" />
                               </button>
@@ -1498,7 +1498,7 @@ export function EditorPage() {
                                     },
                                   }))
                                 }
-                                className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                                className="p-1 rounded hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer"
                               >
                                 <ArrowDown className="w-3.5 h-3.5" />
                               </button>
@@ -1518,8 +1518,8 @@ export function EditorPage() {
                                 }
                                 className={`p-1 rounded cursor-pointer ${
                                   visible
-                                    ? 'text-[#8366F2] hover:bg-[#8366F2]/10'
-                                    : 'text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800'
+                                    ? 'text-[#C83E26] dark:text-[#E65A41] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A]'
+                                    : 'text-[#4B5058]/60 hover:bg-[#F2EFE9] dark:hover:bg-[#22252A]'
                                 }`}
                               >
                                 {visible ? (
@@ -1541,12 +1541,12 @@ export function EditorPage() {
 
           {/* Right Live Preview Viewport */}
           <section
-            className={`flex-1 min-w-0 bg-slate-200/70 dark:bg-[#070B14] p-4 sm:p-6 overflow-auto flex justify-center items-start ${
+            className={`flex-1 min-w-0 bg-[#F2EFE9] dark:bg-[#0B0C0E] p-4 sm:p-6 overflow-auto flex justify-center items-start ${
               mobilePane === 'editor' ? 'hidden lg:flex' : 'flex'
             }`}
           >
             <div
-              className="transition-all duration-300 rounded-2xl border border-slate-300 dark:border-slate-800 shadow-xl overflow-hidden bg-white dark:bg-[#0B1220] w-full"
+              className="transition-all duration-300 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] shadow-lg overflow-hidden bg-[#FFFFFF] dark:bg-[#111214] w-full"
               style={{
                 maxWidth:
                   viewport === 'mobile'
@@ -1556,7 +1556,7 @@ export function EditorPage() {
                     : '100%',
               }}
             >
-              <div className="px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111A2E] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+              <div className="px-4 py-2 border-b border-[#E2DFD7] dark:border-[#2C3037] bg-[#FAF8F4] dark:bg-[#191B1F] flex items-center justify-between text-[11px] text-[#4B5058] dark:text-[#A3A6AE] font-mono">
                 <span className="truncate">
                   {viewport.toUpperCase()} · {portfolio.template.toUpperCase()}
                 </span>

@@ -55,7 +55,7 @@ export function PreviewPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1220] text-sm text-slate-500">
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF8F4] dark:bg-[#111214] text-sm text-[#4B5058] dark:text-[#A3A6AE]">
         Loading preview...
       </div>
     );
@@ -63,11 +63,11 @@ export function PreviewPage() {
 
   if (!portfolio) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0B1220] dark:text-[#F8FAFC] p-6">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#FAF8F4] dark:bg-[#111214] text-[#141518] dark:text-[#F5F3EE] p-6">
         <p className="text-base font-semibold">Portfolio not found in local storage.</p>
         <Link
           to="/dashboard"
-          className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#8366F2] text-white"
+          className="px-4 py-2 rounded-md text-sm font-semibold bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214]"
         >
           {t.editor.backToDashboard}
         </Link>
@@ -78,17 +78,17 @@ export function PreviewPage() {
   return (
     <PageTransition>
       <div className="min-h-screen flex flex-col">
-        {/* Compact Studio Preview Bar */}
-        <div className="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B1220]/95 backdrop-blur-md px-5 py-2.5 flex flex-wrap items-center justify-between gap-4">
+        {/* Compact Editorial Preview Bar */}
+        <div className="no-print sticky top-0 z-40 border-b border-[#E2DFD7] dark:border-[#2C3037] bg-[#FAF8F4]/95 dark:bg-[#111214]/95 backdrop-blur-md px-5 py-2.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
               to={`/editor/${portfolio.id}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-[#0B1220] dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold text-[#141518] dark:text-[#F5F3EE] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
               {t.dashboard.edit}
             </Link>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate max-w-[220px]">
+            <span className="text-xs font-medium text-[#4B5058] dark:text-[#A3A6AE] truncate max-w-[240px]">
               {portfolio.title}
             </span>
           </div>
@@ -97,12 +97,12 @@ export function PreviewPage() {
             <button
               type="button"
               onClick={() => void togglePortfolioTheme()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-[#0B1220] dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold text-[#141518] dark:text-[#F5F3EE] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer whitespace-nowrap"
             >
               {portfolio.customization.themeMode === 'dark' ? (
-                <Sun className="w-3.5 h-3.5 text-[#32B5FF]" />
+                <Sun className="w-3.5 h-3.5 text-[#E65A41]" />
               ) : (
-                <Moon className="w-3.5 h-3.5 text-[#8366F2]" />
+                <Moon className="w-3.5 h-3.5 text-[#141518]" />
               )}
               {portfolio.customization.themeMode === 'dark' ? 'Light' : 'Dark'}
             </button>
@@ -110,16 +110,16 @@ export function PreviewPage() {
             <button
               type="button"
               onClick={() => void togglePortfolioLang()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-[#0B1220] dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold text-[#141518] dark:text-[#F5F3EE] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer whitespace-nowrap"
             >
-              <Globe className="w-3.5 h-3.5 text-[#477BFF]" />
+              <Globe className="w-3.5 h-3.5 text-[#C83E26] dark:text-[#E65A41]" />
               {portfolio.language === 'en' ? 'AR' : 'EN'}
             </button>
 
             <button
               type="button"
               onClick={() => setExportOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#8366F2] text-white text-xs font-semibold hover:bg-[#7152EC] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#C83E26] text-white dark:bg-[#E65A41] dark:text-[#111214] text-xs font-semibold hover:opacity-90 cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               {t.editor.exportBtn}
@@ -127,7 +127,7 @@ export function PreviewPage() {
 
             <Link
               to={`/editor/${portfolio.id}`}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B1220] dark:bg-white text-white dark:text-[#0B1220] text-xs font-semibold whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#141518] dark:bg-[#F5F3EE] text-[#FAF8F4] dark:text-[#111214] text-xs font-semibold whitespace-nowrap"
             >
               <Edit3 className="w-3.5 h-3.5" />
               {t.dashboard.edit}

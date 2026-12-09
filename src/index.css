@@ -2,15 +2,32 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --brand-violet: #8366F2;
-  --brand-cobalt: #477BFF;
-  --brand-sky: #32B5FF;
-  --brand-obsidian: #0B1220;
-  --brand-mist: #F8FAFC;
-  --font-sans: "Manrope", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif;
+  --ep-paper: #FAF8F4;
+  --ep-surface: #FFFFFF;
+  --ep-stone: #F2EFE9;
+  --ep-mist: #E2DFD7;
+  --ep-ink: #141518;
+  --ep-pewter: #4B5058;
+  --ep-carbon: #1D1F23;
+  --ep-vermilion: #C83E26;
+  --ep-vermilion-hover: #B0321C;
+
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --ep-paper: #111214;
+  --ep-surface: #191B1F;
+  --ep-stone: #22252A;
+  --ep-mist: #2C3037;
+  --ep-ink: #F5F3EE;
+  --ep-pewter: #A3A6AE;
+  --ep-carbon: #22252A;
+  --ep-vermilion: #E65A41;
+  --ep-vermilion-hover: #D44B33;
 }
 
 @layer base {
@@ -23,9 +40,15 @@
     font-family: var(--font-arabic);
   }
 
+  html[dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
   body {
     margin: 0;
     min-height: 100vh;
+    background-color: var(--ep-paper);
+    color: var(--ep-ink);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -34,7 +57,7 @@
   }
 }
 
-/* Custom subtle studio scrollbar */
+/* Subtle editorial studio scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -45,12 +68,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(75, 80, 88, 0.3);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.55);
+  background: rgba(75, 80, 88, 0.52);
 }
 
 /* Print / PDF Export Styles */
@@ -62,7 +85,7 @@
 
   body {
     background: #ffffff !important;
-    color: #0b1220 !important;
+    color: #141518 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }

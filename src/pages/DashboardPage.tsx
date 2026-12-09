@@ -23,6 +23,7 @@ import {
   StaggerContainer,
   StudioButton,
 } from '../components/common/MotionPrimitives';
+import { PortivaLogo } from '../components/common/PortivaLogo';
 import { StudioImage } from '../components/common/StudioImage';
 import { CreatePortfolioModal } from '../components/modals/CreatePortfolioModal';
 import { ExportModal } from '../components/modals/ExportModal';
@@ -148,28 +149,28 @@ export function DashboardPage() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0B1220] dark:text-[#F8FAFC] flex flex-col lg:flex-row no-print">
-        {/* Sidebar */}
-        <aside className="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-e border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] flex flex-col justify-between p-5">
+      <div className="min-h-screen bg-[#FAF8F4] dark:bg-[#111214] text-[#141518] dark:text-[#F5F3EE] flex flex-col lg:flex-row no-print">
+        {/* Editorial Sidebar */}
+        <aside className="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-e border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] flex flex-col justify-between p-5">
           <div>
             <div className="flex items-center justify-between gap-4 mb-6">
-              <Link to="/" className="text-lg font-extrabold tracking-tight">
-                {t.brand}
+              <Link to="/" className="whitespace-nowrap shrink-0">
+                <PortivaLogo label={t.brand} size="md" />
               </Link>
               <Link
                 to="/"
                 title="Landing Page"
-                className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="p-2 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors"
               >
                 <Home className="w-4 h-4" />
               </Link>
             </div>
 
-            <nav className="space-y-1.5">
+            <nav className="space-y-1">
               <button
                 type="button"
                 onClick={() => setTemplateFilter('all')}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#8366F2]/10 text-[#8366F2] cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-semibold bg-[#F2EFE9] dark:bg-[#22252A] text-[#C83E26] dark:text-[#E65A41] cursor-pointer"
               >
                 <FolderOpen className="w-4 h-4 shrink-0" />
                 <span className="truncate">{t.dashboard.title}</span>
@@ -178,7 +179,7 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setCreateOpen(true)}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-medium text-[#4B5058] dark:text-[#A3A6AE] hover:text-[#141518] dark:hover:text-[#F5F3EE] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4 shrink-0" />
                 <span className="truncate">{t.dashboard.newPortfolio}</span>
@@ -187,7 +188,7 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-medium text-[#4B5058] dark:text-[#A3A6AE] hover:text-[#141518] dark:hover:text-[#F5F3EE] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors cursor-pointer"
               >
                 <Upload className="w-4 h-4 shrink-0" />
                 <span className="truncate">{t.dashboard.importJson}</span>
@@ -202,9 +203,9 @@ export function DashboardPage() {
             </nav>
           </div>
 
-          <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <div className="mt-6 pt-5 border-t border-[#E2DFD7] dark:border-[#2C3037] space-y-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-500 dark:text-slate-400">
+              <span className="text-[#4B5058] dark:text-[#A3A6AE]">
                 {t.dashboard.savedCountLabel}
               </span>
               <span className="font-mono font-bold tabular-nums">{portfolios.length}</span>
@@ -214,16 +215,16 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors cursor-pointer"
               >
                 {theme === 'dark' ? (
                   <>
-                    <Sun className="w-3.5 h-3.5 text-[#32B5FF]" />
+                    <Sun className="w-3.5 h-3.5 text-[#E65A41]" />
                     {t.controls.themeLight}
                   </>
                 ) : (
                   <>
-                    <Moon className="w-3.5 h-3.5 text-[#8366F2]" />
+                    <Moon className="w-3.5 h-3.5 text-[#141518]" />
                     {t.controls.themeDark}
                   </>
                 )}
@@ -232,9 +233,9 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={toggleLanguage}
-                className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] text-xs font-semibold hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors cursor-pointer"
               >
-                <Globe className="w-3.5 h-3.5 text-[#477BFF]" />
+                <Globe className="w-3.5 h-3.5 text-[#C83E26] dark:text-[#E65A41]" />
                 {language === 'en' ? t.controls.langAr : t.controls.langEn}
               </button>
             </div>
@@ -245,22 +246,22 @@ export function DashboardPage() {
         <main className="flex-1 min-w-0 p-6 lg:p-10">
           <div className="max-w-6xl mx-auto">
             {/* Workspace Top Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2DFD7] dark:border-[#2C3037]">
               <div>
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+                <div className="text-xs font-mono text-[#4B5058] dark:text-[#A3A6AE] mb-1">
                   {t.dashboard.breadcrumb}
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                   {t.dashboard.title}
                 </h1>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-sm text-[#4B5058] dark:text-[#A3A6AE] mt-1">
                   {t.dashboard.subtitle}
                 </p>
               </div>
 
               <StudioButton
                 onClick={() => setCreateOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#8366F2] text-white hover:bg-[#7152EC] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-[#C83E26] text-white hover:bg-[#B0321C] dark:bg-[#E65A41] dark:text-[#111214] dark:hover:bg-[#D44B33] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
               >
                 <Plus className="w-4 h-4" />
                 {t.dashboard.newPortfolio}
@@ -269,10 +270,10 @@ export function DashboardPage() {
 
             {notice && (
               <div
-                className={`mt-4 px-4 py-3 rounded-xl border text-xs font-semibold ${
+                className={`mt-4 px-4 py-3 rounded-md border text-xs font-semibold ${
                   notice.type === 'ok'
-                    ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300'
-                    : 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300'
+                    ? 'border-[#1D6F42]/30 dark:border-[#3FB973]/40 bg-[#1D6F42]/10 text-[#1D6F42] dark:text-[#3FB973]'
+                    : 'border-[#B42318]/30 dark:border-[#F06459]/40 bg-[#B42318]/10 text-[#B42318] dark:text-[#F06459]'
                 }`}
               >
                 {notice.text}
@@ -282,24 +283,24 @@ export function DashboardPage() {
             {/* Search & Template Filter Bar */}
             <div className="mt-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#4B5058] dark:text-[#A3A6AE] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={t.dashboard.searchPlaceholder}
-                  className="w-full ps-10 pe-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] text-sm focus:outline-none focus:ring-2 focus:ring-[#8366F2]"
+                  className="w-full ps-10 pe-4 py-2.5 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] text-sm focus:outline-none focus:ring-2 focus:ring-[#C83E26] dark:focus:ring-[#E65A41]"
                 />
               </div>
 
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#111A2E] border border-slate-200 dark:border-slate-800 overflow-x-auto">
+              <div className="flex items-center gap-1 p-1 rounded-md bg-[#F2EFE9] dark:bg-[#191B1F] border border-[#E2DFD7] dark:border-[#2C3037] overflow-x-auto">
                 <button
                   type="button"
                   onClick={() => setTemplateFilter('all')}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     templateFilter === 'all'
-                      ? 'bg-white dark:bg-[#1E293B] text-[#0B1220] dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-[#0B1220] dark:hover:text-white'
+                      ? 'bg-[#FFFFFF] dark:bg-[#22252A] text-[#141518] dark:text-[#F5F3EE]'
+                      : 'text-[#4B5058] dark:text-[#A3A6AE] hover:text-[#141518] dark:hover:text-[#F5F3EE]'
                   }`}
                 >
                   {t.dashboard.allTemplates}
@@ -309,10 +310,10 @@ export function DashboardPage() {
                     key={tpl.id}
                     type="button"
                     onClick={() => setTemplateFilter(tpl.id)}
-                    className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       templateFilter === tpl.id
-                        ? 'bg-white dark:bg-[#1E293B] text-[#0B1220] dark:text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-[#0B1220] dark:hover:text-white'
+                        ? 'bg-[#FFFFFF] dark:bg-[#22252A] text-[#141518] dark:text-[#F5F3EE]'
+                        : 'text-[#4B5058] dark:text-[#A3A6AE] hover:text-[#141518] dark:hover:text-[#F5F3EE]'
                     }`}
                   >
                     {language === 'ar' ? tpl.nameAr : tpl.name}
@@ -327,19 +328,19 @@ export function DashboardPage() {
                 {[1, 2, 3].map((item) => (
                   <div
                     key={item}
-                    className="h-64 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] animate-pulse"
+                    className="h-64 rounded-lg border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] animate-pulse"
                   />
                 ))}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="mt-10 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111A2E] p-12 text-center">
+              <div className="mt-10 rounded-lg border border-dashed border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] p-12 text-center">
                 <h2 className="text-lg font-bold mb-2">{t.dashboard.emptyTitle}</h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">
+                <p className="text-sm text-[#4B5058] dark:text-[#A3A6AE] max-w-md mx-auto mb-6">
                   {t.dashboard.emptyBody}
                 </p>
                 <StudioButton
                   onClick={() => setCreateOpen(true)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#8366F2] text-white hover:bg-[#7152EC] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-[#C83E26] text-white hover:bg-[#B0321C] dark:bg-[#E65A41] dark:text-[#111214] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   {t.dashboard.newPortfolio}
@@ -350,19 +351,19 @@ export function DashboardPage() {
                 {filtered.map((pf) => (
                   <StaggerCard
                     key={pf.id}
-                    className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] overflow-hidden flex flex-col justify-between"
+                    className="rounded-lg border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] overflow-hidden flex flex-col justify-between transition-colors hover:border-[#4B5058]/50 dark:hover:border-[#A3A6AE]/40"
                   >
                     {/* Visual Preview Strip */}
                     <div
                       onClick={() => navigate(`/editor/${pf.id}`)}
-                      className="cursor-pointer p-5 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-4"
+                      className="cursor-pointer p-5 border-b border-[#E2DFD7] dark:border-[#2C3037] flex items-center gap-4"
                       style={{
                         backgroundColor:
-                          pf.customization.themeMode === 'dark' ? '#0B1220' : '#F8FAFC',
-                        color: pf.customization.themeMode === 'dark' ? '#F8FAFC' : '#0B1220',
+                          pf.customization.themeMode === 'dark' ? '#111214' : '#FAF8F4',
+                        color: pf.customization.themeMode === 'dark' ? '#F5F3EE' : '#141518',
                       }}
                     >
-                      <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-slate-300/40 dark:border-slate-700">
+                      <div className="w-14 h-14 rounded-md overflow-hidden shrink-0 border border-[#E2DFD7]/40 dark:border-[#2C3037]">
                         <StudioImage
                           src={pf.personal.avatarUrl}
                           alt={pf.personal.fullName}
@@ -378,7 +379,7 @@ export function DashboardPage() {
                           {pf.personal.role}
                         </div>
                         <div className="font-bold text-base truncate">{pf.personal.fullName}</div>
-                        <div className="text-xs opacity-70 truncate">
+                        <div className="text-xs opacity-70 truncate tabular-nums">
                           {pf.projects.length} projects · {pf.skills.length} skills
                         </div>
                       </div>
@@ -388,7 +389,7 @@ export function DashboardPage() {
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                       <div>
                         <h2 className="font-bold text-base truncate mb-1">{pf.title}</h2>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-1.5 tabular-nums">
+                        <div className="text-xs text-[#4B5058] dark:text-[#A3A6AE] flex flex-wrap items-center gap-1.5 tabular-nums">
                           <span>{getTemplateLabel(pf.template)}</span>
                           <span aria-hidden="true">·</span>
                           <span>{pf.language.toUpperCase()}</span>
@@ -399,18 +400,18 @@ export function DashboardPage() {
                         </div>
                       </div>
 
-                      <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-[#E2DFD7] dark:border-[#2C3037] flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5">
                           <Link
                             to={`/editor/${pf.id}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#8366F2] text-white hover:bg-[#7152EC] transition-colors whitespace-nowrap"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#141518] dark:bg-[#F5F3EE] text-[#FAF8F4] dark:text-[#111214] hover:opacity-90 transition-opacity whitespace-nowrap"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                             {t.dashboard.edit}
                           </Link>
                           <Link
                             to={`/preview/${pf.id}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold border border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors whitespace-nowrap"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             {t.dashboard.preview}
@@ -422,7 +423,7 @@ export function DashboardPage() {
                             type="button"
                             onClick={() => void handleDuplicate(pf.id)}
                             title={t.dashboard.duplicate}
-                            className="p-2 rounded-lg text-slate-500 hover:text-[#0B1220] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                            className="p-2 rounded-md text-[#4B5058] dark:text-[#A3A6AE] hover:text-[#141518] dark:hover:text-[#F5F3EE] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors cursor-pointer"
                           >
                             <Copy className="w-4 h-4" />
                           </button>
@@ -430,7 +431,7 @@ export function DashboardPage() {
                             type="button"
                             onClick={() => setExportTarget(pf)}
                             title={t.dashboard.export}
-                            className="p-2 rounded-lg text-slate-500 hover:text-[#477BFF] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                            className="p-2 rounded-md text-[#4B5058] dark:text-[#A3A6AE] hover:text-[#C83E26] dark:hover:text-[#E65A41] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors cursor-pointer"
                           >
                             <Download className="w-4 h-4" />
                           </button>
@@ -438,7 +439,7 @@ export function DashboardPage() {
                             type="button"
                             onClick={() => setDeleteTarget(pf)}
                             title={t.dashboard.delete}
-                            className="p-2 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                            className="p-2 rounded-md text-[#4B5058] dark:text-[#A3A6AE] hover:text-[#B42318] dark:hover:text-[#F06459] hover:bg-[#B42318]/10 transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -468,7 +469,7 @@ export function DashboardPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setDeleteTarget(null)}
-              className="fixed inset-0 z-50 bg-[#0B1220]/60 backdrop-blur-xs flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-[#141518]/60 backdrop-blur-xs flex items-center justify-center p-4"
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
@@ -476,24 +477,24 @@ export function DashboardPage() {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.18, ease: STUDIO_EASE }}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] p-6 shadow-2xl"
+                className="w-full max-w-md rounded-lg border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] p-6 shadow-2xl"
               >
                 <h3 className="text-lg font-bold mb-2">{t.dashboard.confirmDeleteTitle}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                <p className="text-sm text-[#4B5058] dark:text-[#A3A6AE] mb-6">
                   {t.dashboard.confirmDeleteBody}
                 </p>
                 <div className="flex items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(null)}
-                    className="px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    className="px-4 py-2 rounded-md text-sm font-medium border border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] cursor-pointer"
                   >
                     {t.dashboard.cancel}
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleConfirmDelete()}
-                    className="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer"
+                    className="px-4 py-2 rounded-md text-sm font-semibold bg-[#B42318] text-white hover:opacity-90 cursor-pointer"
                   >
                     {t.dashboard.confirm}
                   </button>

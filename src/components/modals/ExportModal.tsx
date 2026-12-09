@@ -60,7 +60,7 @@ export function ExportModal({ portfolio, onClose }: ExportModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#0B1220]/60 backdrop-blur-xs flex items-center justify-center p-4 no-print"
+          className="fixed inset-0 z-50 bg-[#141518]/60 backdrop-blur-xs flex items-center justify-center p-4 no-print"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -68,12 +68,12 @@ export function ExportModal({ portfolio, onClose }: ExportModalProps) {
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.2, ease: STUDIO_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] text-[#0B1220] dark:text-[#F8FAFC] shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl rounded-lg border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] text-[#141518] dark:text-[#F5F3EE] shadow-2xl overflow-hidden"
           >
-            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+            <div className="px-6 py-5 border-b border-[#E2DFD7] dark:border-[#2C3037] flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold tracking-tight">{t.exportModal.title}</h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-sm text-[#4B5058] dark:text-[#A3A6AE] mt-1">
                   {t.exportModal.subtitle}
                 </p>
               </div>
@@ -81,39 +81,39 @@ export function ExportModal({ portfolio, onClose }: ExportModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label={t.exportModal.close}
-                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-2 rounded-md border border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-4 bg-[#F8FAFC] dark:bg-[#0B1220]/60">
+              <div className="rounded-md border border-[#E2DFD7] dark:border-[#2C3037] p-4 flex flex-col justify-between gap-4 bg-[#FAF8F4] dark:bg-[#111214]">
                 <div>
                   <div className="flex items-center gap-2.5 mb-2">
-                    <Printer className="w-4 h-4 text-[#8366F2]" />
+                    <Printer className="w-4 h-4 text-[#C83E26] dark:text-[#E65A41]" />
                     <h3 className="font-semibold text-sm">{t.exportModal.pdfTitle}</h3>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="text-xs text-[#4B5058] dark:text-[#A3A6AE] leading-relaxed">
                     {t.exportModal.pdfDesc}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => runExport('pdf')}
-                  className="w-full py-2 px-4 rounded-lg text-xs font-semibold bg-[#8366F2] text-white hover:bg-[#7152EC] transition-colors cursor-pointer whitespace-nowrap"
+                  className="w-full py-2 px-4 rounded-md text-xs font-semibold bg-[#C83E26] text-white hover:bg-[#B0321C] dark:bg-[#E65A41] dark:text-[#111214] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {t.exportModal.pdfBtn}
                 </button>
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-4 bg-[#F8FAFC] dark:bg-[#0B1220]/60">
+              <div className="rounded-md border border-[#E2DFD7] dark:border-[#2C3037] p-4 flex flex-col justify-between gap-4 bg-[#FAF8F4] dark:bg-[#111214]">
                 <div>
                   <div className="flex items-center gap-2.5 mb-2">
-                    <FileCode2 className="w-4 h-4 text-[#477BFF]" />
+                    <FileCode2 className="w-4 h-4 text-[#141518] dark:text-[#F5F3EE]" />
                     <h3 className="font-semibold text-sm">{t.exportModal.htmlTitle}</h3>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="text-xs text-[#4B5058] dark:text-[#A3A6AE] leading-relaxed">
                     {t.exportModal.htmlDesc}
                   </p>
                 </div>
@@ -121,20 +121,20 @@ export function ExportModal({ portfolio, onClose }: ExportModalProps) {
                   type="button"
                   disabled={busyFormat === 'html'}
                   onClick={() => runExport('html')}
-                  className="w-full py-2 px-4 rounded-lg text-xs font-semibold bg-[#477BFF] text-white hover:bg-[#3668EB] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  className="w-full py-2 px-4 rounded-md text-xs font-semibold bg-[#141518] dark:bg-[#F5F3EE] text-[#FAF8F4] dark:text-[#111214] hover:opacity-90 transition-opacity cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
                   {doneFormat === 'html' && <Check className="w-3.5 h-3.5" />}
                   {t.exportModal.htmlBtn}
                 </button>
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-4 bg-[#F8FAFC] dark:bg-[#0B1220]/60">
+              <div className="rounded-md border border-[#E2DFD7] dark:border-[#2C3037] p-4 flex flex-col justify-between gap-4 bg-[#FAF8F4] dark:bg-[#111214]">
                 <div>
                   <div className="flex items-center gap-2.5 mb-2">
-                    <Archive className="w-4 h-4 text-[#32B5FF]" />
+                    <Archive className="w-4 h-4 text-[#4B5058] dark:text-[#A3A6AE]" />
                     <h3 className="font-semibold text-sm">{t.exportModal.zipTitle}</h3>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="text-xs text-[#4B5058] dark:text-[#A3A6AE] leading-relaxed">
                     {t.exportModal.zipDesc}
                   </p>
                 </div>
@@ -142,27 +142,27 @@ export function ExportModal({ portfolio, onClose }: ExportModalProps) {
                   type="button"
                   disabled={busyFormat === 'zip'}
                   onClick={() => runExport('zip')}
-                  className="w-full py-2 px-4 rounded-lg text-xs font-semibold bg-[#0B1220] dark:bg-white text-white dark:text-[#0B1220] hover:opacity-90 transition-opacity cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  className="w-full py-2 px-4 rounded-md text-xs font-semibold bg-[#4B5058] dark:bg-[#22252A] text-white dark:text-[#F5F3EE] hover:opacity-90 transition-opacity cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
                   {doneFormat === 'zip' && <Check className="w-3.5 h-3.5" />}
                   {busyFormat === 'zip' ? '...' : t.exportModal.zipBtn}
                 </button>
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-4 bg-[#F8FAFC] dark:bg-[#0B1220]/60">
+              <div className="rounded-md border border-[#E2DFD7] dark:border-[#2C3037] p-4 flex flex-col justify-between gap-4 bg-[#FAF8F4] dark:bg-[#111214]">
                 <div>
                   <div className="flex items-center gap-2.5 mb-2">
-                    <FileJson className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+                    <FileJson className="w-4 h-4 text-[#4B5058] dark:text-[#A3A6AE]" />
                     <h3 className="font-semibold text-sm">{t.exportModal.jsonTitle}</h3>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="text-xs text-[#4B5058] dark:text-[#A3A6AE] leading-relaxed">
                     {t.exportModal.jsonDesc}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => runExport('json')}
-                  className="w-full py-2 px-4 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  className="w-full py-2 px-4 rounded-md text-xs font-semibold border border-[#E2DFD7] dark:border-[#2C3037] hover:bg-[#F2EFE9] dark:hover:bg-[#22252A] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
                   {doneFormat === 'json' && <Check className="w-3.5 h-3.5" />}
                   {t.exportModal.jsonBtn}

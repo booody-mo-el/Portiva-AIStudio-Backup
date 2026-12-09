@@ -92,36 +92,48 @@ export function PortfolioRenderer({
         close: 'Close',
       };
 
+  const getButtonTextColor = (hex: string) => {
+    const clean = hex.replace('#', '');
+    if (clean.length !== 6) return '#FFFFFF';
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance > 0.62 ? '#141518' : '#FFFFFF';
+  };
+
+  const accentTextColor = getButtonTextColor(customization.accentColor);
+
   const surface = isDark
     ? {
-        bg: '#0B1220',
-        card: '#111A2E',
-        cardAlt: '#152038',
-        text: '#F8FAFC',
-        muted: '#94A3B8',
-        border: 'rgba(148, 163, 184, 0.18)',
-        hairline: 'rgba(148, 163, 184, 0.12)',
+        bg: '#111214',
+        card: '#191B1F',
+        cardAlt: '#22252A',
+        text: '#F5F3EE',
+        muted: '#A3A6AE',
+        border: '#2C3037',
+        hairline: 'rgba(245, 243, 238, 0.09)',
       }
     : {
-        bg: template === 'designer' ? '#F8FAFC' : '#FFFFFF',
+        bg: template === 'designer' || template === 'minimal' ? '#FAF8F4' : '#FFFFFF',
         card: '#FFFFFF',
-        cardAlt: '#F1F5F9',
-        text: '#0B1220',
-        muted: '#475569',
-        border: 'rgba(15, 23, 42, 0.1)',
-        hairline: 'rgba(15, 23, 42, 0.07)',
+        cardAlt: '#F2EFE9',
+        text: '#141518',
+        muted: '#4B5058',
+        border: '#E2DFD7',
+        hairline: 'rgba(20, 21, 24, 0.08)',
       };
 
   const displayFont =
     isAr || customization.fontPreset === 'arabic-modern'
-      ? "'IBM Plex Sans Arabic', 'Manrope', sans-serif"
+      ? "'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif"
       : customization.fontPreset === 'editorial'
       ? "'Playfair Display', Georgia, serif"
-      : "'Manrope', 'IBM Plex Sans Arabic', sans-serif";
+      : "'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif";
 
   const bodyFont = isAr
-    ? "'IBM Plex Sans Arabic', 'Manrope', sans-serif"
-    : "'Manrope', 'IBM Plex Sans Arabic', sans-serif";
+    ? "'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif"
+    : "'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif";
 
   const monoFont = "'JetBrains Mono', ui-monospace, monospace";
 
@@ -193,10 +205,10 @@ export function PortfolioRenderer({
         {contact.email && (
           <a
             href={`mailto:${contact.email}`}
-            className="text-xs font-semibold px-3.5 py-2 rounded-lg whitespace-nowrap shrink-0 transition-transform hover:scale-[1.02]"
+            className="text-xs font-semibold px-3.5 py-2 rounded-md whitespace-nowrap shrink-0 transition-transform hover:scale-[1.02]"
             style={{
               backgroundColor: customization.accentColor,
-              color: '#FFFFFF',
+              color: accentTextColor,
             }}
           >
             {contact.ctaLabel || labels.contact}
@@ -331,8 +343,11 @@ export function PortfolioRenderer({
               {contact.email && (
                 <a
                   href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
-                  style={{ backgroundColor: customization.accentColor }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold transition-transform hover:scale-[1.02]"
+                  style={{
+                    backgroundColor: customization.accentColor,
+                    color: accentTextColor,
+                  }}
                 >
                   {contact.ctaLabel || labels.contact}
                   <ArrowUpRight className="w-4 h-4" />
@@ -972,8 +987,11 @@ export function PortfolioRenderer({
                       href={selectedProject.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white"
-                      style={{ backgroundColor: customization.accentColor }}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold"
+                      style={{
+                        backgroundColor: customization.accentColor,
+                        color: accentTextColor,
+                      }}
                     >
                       <ExternalLink className="w-4 h-4" />
                       {labels.live}

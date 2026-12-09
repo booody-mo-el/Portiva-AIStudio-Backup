@@ -72,6 +72,7 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
   const { t, isRtl } = useStudio();
   const shouldReduce = useReducedMotion();
   const [stage, setStage] = useState<IntroStage>('opening');
+  const [skipping, setSkipping] = useState(false);
   const completedRef = useRef(false);
   const timersRef = useRef<number[]>([]);
 
@@ -91,8 +92,9 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
       finishIntro();
       return;
     }
+    setSkipping(true);
     setStage('curtainOut');
-    const exitId = window.setTimeout(finishIntro, 560);
+    const exitId = window.setTimeout(finishIntro, 300);
     timersRef.current.push(exitId);
   }, [finishIntro, shouldReduce]);
 
@@ -124,8 +126,8 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
   // Choreographed multi-stage timeline with deterministic safety fallback
   useEffect(() => {
     if (shouldReduce) {
-      const reducedFade = window.setTimeout(() => setStage('curtainOut'), 950);
-      const reducedDone = window.setTimeout(finishIntro, 1350);
+      const reducedFade = window.setTimeout(() => setStage('curtainOut'), 650);
+      const reducedDone = window.setTimeout(finishIntro, 950);
       timersRef.current = [reducedFade, reducedDone];
       return () => {
         timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -133,10 +135,10 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
       };
     }
 
-    const tTypography = window.setTimeout(() => setStage('typography'), 900);
-    const tStatement = window.setTimeout(() => setStage('statement'), 2650);
-    const tCurtainOut = window.setTimeout(() => setStage('curtainOut'), 4050);
-    const tDone = window.setTimeout(finishIntro, 4700);
+    const tTypography = window.setTimeout(() => setStage('typography'), 950);
+    const tStatement = window.setTimeout(() => setStage('statement'), 2450);
+    const tCurtainOut = window.setTimeout(() => setStage('curtainOut'), 4150);
+    const tDone = window.setTimeout(finishIntro, 4850);
     // Hard safety net so the app is never blocked even if main thread stalls
     const tSafety = window.setTimeout(finishIntro, 5400);
 
@@ -214,7 +216,7 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
           : { clipPath: 'inset(0% 0% 0% 0%)' }
       }
       transition={{
-        duration: 0.65,
+        duration: skipping ? 0.28 : 0.65,
         ease: EDITORIAL_CURTAIN_EASE,
       }}
       className="fixed inset-0 z-[70] h-[100dvh] w-full overflow-hidden bg-[#FAF8F4] text-[#141518] select-none"
@@ -251,7 +253,7 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
           <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.22 }}
+            transition={{ duration: 0.45, delay: 0.18 }}
             className="text-[11px] font-mono text-[#4B5058] hidden sm:inline"
           >
             {t.intro.edition}
@@ -266,14 +268,14 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
                 key="stage-a"
                 initial={{ opacity: 1 }}
                 exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.26, ease: EDITORIAL_SETTLE_EASE }}
+                transition={{ duration: 0.25, ease: EDITORIAL_SETTLE_EASE }}
                 className="w-full flex flex-col items-start gap-6"
               >
                 <div className="relative inline-flex items-center gap-4 overflow-hidden">
                   <motion.div
                     initial={{ scale: 0.88, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.5, ease: EDITORIAL_SETTLE_EASE }}
+                    transition={{ duration: 0.48, ease: EDITORIAL_SETTLE_EASE }}
                     className="w-12 h-12 sm:w-14 sm:h-14 rounded-md border border-[#E2DFD7] bg-[#FFFFFF] flex items-center justify-center shadow-sm"
                   >
                     <PortivaMark className="w-7 h-7 text-[#141518]" />
@@ -285,8 +287,8 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
                     </div>
                     <WordCurtainWipe
                       text={t.brand}
-                      delay={0.1}
-                      duration={0.48}
+                      delay={0.08}
+                      duration={0.55}
                       curtainColor="#141518"
                       isRtl={isRtl}
                       className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#141518]"
@@ -298,7 +300,7 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
                 <motion.div
                   initial={{ scaleX: 0, originX: isRtl ? 1 : 0 }}
                   animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.65, delay: 0.15, ease: EDITORIAL_CURTAIN_EASE }}
+                  transition={{ duration: 0.55, delay: 0.14, ease: EDITORIAL_CURTAIN_EASE }}
                   className="w-full max-w-md h-px bg-[#141518]/25"
                 />
               </motion.div>
@@ -309,7 +311,7 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
                 key="stage-b"
                 initial={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: 0.22 }}
                 className="w-full space-y-3 sm:space-y-4"
               >
                 {stageBLines.map((line, idx) => {
@@ -331,9 +333,9 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
                       >
                         <WordCurtainWipe
                           text={line}
-                          delay={idx * 0.34}
-                          wordStagger={0.08}
-                          duration={0.5}
+                          delay={idx * 0.22}
+                          wordStagger={0.06}
+                          duration={0.55}
                           curtainColor={isFinalLine ? '#C83E26' : '#141518'}
                           accentWordIndex={isFinalLine ? words.length - 1 : undefined}
                           accentClassName="text-[#C83E26]"
@@ -408,7 +410,7 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
                 <WordCurtainWipe
                   text={t.intro.statement}
                   delay={0.18}
-                  wordStagger={0.075}
+                  wordStagger={0.05}
                   duration={0.5}
                   curtainColor="#C83E26"
                   accentWordIndex={
@@ -426,9 +428,9 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
               <div className="pt-2">
                 <WordCurtainWipe
                   text={t.intro.tagline}
-                  delay={0.58}
-                  wordStagger={0.055}
-                  duration={0.44}
+                  delay={0.5}
+                  wordStagger={0.035}
+                  duration={0.42}
                   curtainColor="#F2EFE9"
                   isRtl={isRtl}
                   className="text-base sm:text-xl font-medium text-[#D5D2CA]"
@@ -451,14 +453,14 @@ function PortivaIntroInner({ onComplete }: PortivaIntroProps) {
         type="button"
         onClick={handleSkip}
         aria-label={t.intro.skip}
-        className={`fixed bottom-5 end-6 sm:bottom-7 sm:end-10 z-30 inline-flex items-center gap-2 px-3.5 py-2 rounded-md border text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+        className={`group fixed bottom-5 end-6 sm:bottom-7 sm:end-10 z-30 inline-flex items-center gap-2 px-3.5 py-2 rounded-md border text-xs font-mono font-semibold transition-all duration-150 hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E26] cursor-pointer whitespace-nowrap ${
           isDarkSheet
             ? 'border-[#FAF8F4]/25 bg-[#141518]/90 text-[#FAF8F4] hover:border-[#C83E26] hover:text-[#FAF8F4]'
             : 'border-[#E2DFD7] bg-[#FFFFFF]/95 text-[#4B5058] hover:border-[#141518] hover:text-[#141518]'
         }`}
       >
         <span>{t.intro.skip}</span>
-        <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+        <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 transition-transform duration-150 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
       </button>
     </motion.div>
   );

@@ -19,7 +19,11 @@ import {
   Upload,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { PageTransition, STUDIO_EASE } from '../components/common/MotionPrimitives';
+import {
+  MOTION_TIMING,
+  PageTransition,
+  STUDIO_EASE,
+} from '../components/common/MotionPrimitives';
 import { StudioImage } from '../components/common/StudioImage';
 import { ExportModal } from '../components/modals/ExportModal';
 import {
@@ -263,7 +267,7 @@ export function EditorPage() {
                   {active && (
                     <motion.span
                       layoutId="editor-viewport-tab"
-                      transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                      transition={{ duration: MOTION_TIMING.focusMicro, ease: STUDIO_EASE }}
                       className="absolute inset-0 rounded bg-[#FFFFFF] dark:bg-[#22252A]"
                     />
                   )}
@@ -375,7 +379,7 @@ export function EditorPage() {
                     {active && (
                       <motion.span
                         layoutId="editor-inspector-tab"
-                        transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                        transition={{ duration: MOTION_TIMING.focusMicro, ease: STUDIO_EASE }}
                         className="absolute inset-0 rounded bg-[#141518] dark:bg-[#F5F3EE]"
                       />
                     )}

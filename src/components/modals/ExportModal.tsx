@@ -9,7 +9,7 @@ import {
   exportPortfolioAsPdf,
   exportPortfolioAsZip,
 } from '../../utils/exportPortfolio';
-import { STUDIO_EASE } from '../common/MotionPrimitives';
+import { MOTION_TIMING, STUDIO_EASE } from '../common/MotionPrimitives';
 
 interface ExportModalProps {
   portfolio: PortfolioRecord | null;
@@ -58,7 +58,7 @@ export function ExportModal({ portfolio, onClose }: ExportModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
+          transition={{ duration: MOTION_TIMING.modalBackdrop, ease: STUDIO_EASE }}
           onClick={onClose}
           className="fixed inset-0 z-50 bg-[#141518]/60 backdrop-blur-xs flex items-center justify-center p-4 no-print"
         >
@@ -66,7 +66,7 @@ export function ExportModal({ portfolio, onClose }: ExportModalProps) {
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.2, ease: STUDIO_EASE }}
+            transition={{ duration: MOTION_TIMING.modalSurface, ease: STUDIO_EASE }}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-2xl rounded-lg border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] text-[#141518] dark:text-[#F5F3EE] shadow-2xl overflow-hidden"
           >

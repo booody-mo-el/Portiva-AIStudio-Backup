@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useStudio } from '../../context/StudioContext';
 import { TEMPLATE_CATALOG } from '../../data/templates';
 import { PortfolioLanguage, TemplateId } from '../../types/portfolio';
-import { STUDIO_EASE } from '../common/MotionPrimitives';
+import { MOTION_TIMING, STUDIO_EASE } from '../common/MotionPrimitives';
 
 interface CreatePortfolioModalProps {
   open: boolean;
@@ -45,7 +45,7 @@ export function CreatePortfolioModal({ open, onClose, onCreate }: CreatePortfoli
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
+          transition={{ duration: MOTION_TIMING.modalBackdrop, ease: STUDIO_EASE }}
           onClick={onClose}
           className="fixed inset-0 z-50 bg-[#141518]/60 backdrop-blur-xs flex items-center justify-center p-4"
         >
@@ -53,7 +53,7 @@ export function CreatePortfolioModal({ open, onClose, onCreate }: CreatePortfoli
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.2, ease: STUDIO_EASE }}
+            transition={{ duration: MOTION_TIMING.modalSurface, ease: STUDIO_EASE }}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-3xl rounded-lg border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] text-[#141518] dark:text-[#F5F3EE] shadow-2xl overflow-hidden"
           >
@@ -127,7 +127,7 @@ export function CreatePortfolioModal({ open, onClose, onCreate }: CreatePortfoli
                       key={tpl.id}
                       type="button"
                       onClick={() => setSelectedTemplate(tpl.id)}
-                      className={`text-start rounded-md border p-4 transition-colors cursor-pointer flex flex-col justify-between gap-3 ${
+                      className={`text-start rounded-md border p-4 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E26] cursor-pointer flex flex-col justify-between gap-3 ${
                         active
                           ? 'border-[#C83E26] dark:border-[#E65A41] bg-[#F2EFE9] dark:bg-[#22252A]'
                           : 'border-[#E2DFD7] dark:border-[#2C3037] hover:border-[#4B5058]/60 dark:hover:border-[#A3A6AE]/50'
@@ -177,7 +177,7 @@ export function CreatePortfolioModal({ open, onClose, onCreate }: CreatePortfoli
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-md text-sm font-semibold bg-[#C83E26] text-white hover:bg-[#B0321C] dark:bg-[#E65A41] dark:text-[#111214] dark:hover:bg-[#D44B33] transition-colors cursor-pointer whitespace-nowrap"
+                  className="px-5 py-2.5 rounded-md text-sm font-semibold bg-[#C83E26] text-white hover:bg-[#B0321C] dark:bg-[#E65A41] dark:text-[#111214] dark:hover:bg-[#D44B33] hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E26] transition-all duration-150 cursor-pointer whitespace-nowrap"
                 >
                   {t.dashboard.createAction}
                 </button>

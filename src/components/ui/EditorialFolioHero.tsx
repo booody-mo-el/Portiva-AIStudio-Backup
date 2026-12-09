@@ -1,8 +1,10 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Globe, Moon, Plus, Sun } from 'lucide-react';
+import { motion, useMotionTemplate, useMotionValue, useSpring } from 'motion/react';
 import { useStudio } from '../../context/StudioContext';
 import { STUDIO_IMAGES } from '../../data/templates';
+import { MagneticLink, StudioButton, useFinePointer } from '../common/MotionPrimitives';
 import { PortivaMark } from '../common/PortivaLogo';
 
 /* ============================================================================
@@ -45,11 +47,23 @@ function wake() {
   }
 }
 
+function unlisten() {
+  if (!listening || entries.size > 0) return;
+  listening = false;
+  window.removeEventListener('scroll', wake);
+  window.removeEventListener('resize', wake);
+  if (raf) {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  }
+  last = 0;
+}
+
 function listen() {
   if (listening) return;
   listening = true;
   window.addEventListener('scroll', wake, { passive: true });
-  window.addEventListener('resize', wake);
+  window.addEventListener('resize', wake, { passive: true });
 }
 
 function addScene(el: Element, scene: Scene, margin = '50% 0px'): () => void {
@@ -68,6 +82,7 @@ function addScene(el: Element, scene: Scene, margin = '50% 0px'): () => void {
   return () => {
     io.disconnect();
     entries.delete(entry);
+    unlisten();
   };
 }
 
@@ -88,8 +103,8 @@ function follow(current: number, target: number, dt: number, tau: number) {
 
 const clamp = (v: number, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
 const easeOut = (u: number) => 1 - Math.pow(1 - u, 3);
-const easeOutQuart = (u: number) => 1 - Math.pow(1 - u, 4);
 const smooth = (u: number) => u * u * (3 - 2 * u);
+const easeOutQuart = (u: number) => 1 - Math.pow(1 - u, 4);
 
 function monotoneCurve(
   points: ReadonlyArray<readonly [number, number]>,
@@ -200,8 +215,8 @@ const BEATS: Record<BeatId, BeatSpec> = {
 const WORD_STAGGER = 0.0055;
 const CHAR_STAGGER = 0.0011;
 const STAGGER = 0.0085;
-const RISE = { depth: 0.28, stagger: 0.012 };
-const TAU = 0.11;
+const RISE = { depth: 0.24, stagger: 0.011 };
+const TAU = 0.12;
 
 type WordNode = {
   el: HTMLElement;
@@ -230,10 +245,13 @@ function cine(w: WordNode, e: number, isRtl: boolean) {
   put(
     w.el,
     'transform',
-    inv < 0.001 ? 'none' : `translate3d(${dx.toFixed(3)}em, ${dy.toFixed(3)}em, 0)`
+    inv < 0.002 ? 'none' : `translate3d(${dx.toFixed(3)}em, ${dy.toFixed(3)}em, 0)`
   );
-  const blur = inv * (w.char ? 3.5 : 10);
-  put(w.el, 'filter', blur < 0.05 ? 'none' : `blur(${blur.toFixed(2)}px)`);
+  // Avoid allocating Gaussian blur GPU layers on per-character spans; quantize word blur
+  if (w.char) return;
+  const rawBlur = inv * 6;
+  const qBlur = Math.round(rawBlur * 2) / 2;
+  put(w.el, 'filter', e >= 0.94 || qBlur < 0.5 ? 'none' : `blur(${qBlur.toFixed(1)}px)`);
 }
 
 function SplitWords({ text }: { text: string }) {
@@ -421,6 +439,7 @@ function FolioStillHero({ onCreateClick }: EditorialFolioHeroProps) {
 function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
   const { t, theme, toggleTheme, language, toggleLanguage, isRtl } = useStudio();
   const seq = t.landing.heroSequence;
+  const isFinePointer = useFinePointer();
 
   const runRef = useRef<HTMLElement>(null);
   const outroRef = useRef<HTMLDivElement>(null);
@@ -436,6 +455,43 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
   const grainRef = useRef<HTMLDivElement>(null);
   const cueRef = useRef<HTMLButtonElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+
+  // Paused automatically once scroll advances past the cold-open aperture
+  const apActiveRef = useRef(true);
+
+  // Interactive 3D perspective motion values for the layered hero folio specimen
+  const rawTiltX = useMotionValue(0);
+  const rawTiltY = useMotionValue(0);
+  const rawSheenX = useMotionValue(50);
+  const rawSheenY = useMotionValue(50);
+  const rawSheenOp = useMotionValue(0);
+
+  const folioSpringConfig = { stiffness: 220, damping: 24, mass: 0.55 };
+  const rotateX = useSpring(rawTiltX, folioSpringConfig);
+  const rotateY = useSpring(rawTiltY, folioSpringConfig);
+  const sheenX = useSpring(rawSheenX, { stiffness: 200, damping: 28 });
+  const sheenY = useSpring(rawSheenY, { stiffness: 200, damping: 28 });
+  const sheenOpacity = useSpring(rawSheenOp, { stiffness: 240, damping: 26 });
+  const sheenBackground = useMotionTemplate`radial-gradient(280px circle at ${sheenX}% ${sheenY}%, rgba(255,255,255,0.16), transparent 70%)`;
+
+  const handleStagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isFinePointer || !apActiveRef.current || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    rawTiltX.set(-ny * 10); // subtle ±5deg pitch
+    rawTiltY.set(nx * 14); // subtle ±7deg yaw
+    rawSheenX.set(((e.clientX - rect.left) / rect.width) * 100);
+    rawSheenY.set(((e.clientY - rect.top) / rect.height) * 100);
+    rawSheenOp.set(1);
+  };
+
+  const resetFolioTilt = () => {
+    rawTiltX.set(0);
+    rawTiltY.set(0);
+    rawSheenOp.set(0);
+  };
 
   useEffect(() => {
     const run = runRef.current;
@@ -491,12 +547,12 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
               n: spans.length,
               char,
               t0: clock,
-              dur: char ? 850 : 1250,
+              dur: char ? 950 : 1450,
             };
-            clock += char ? 32 : 130;
+            clock += char ? 28 : 130;
             return node;
           });
-          clock += 160;
+          clock = j === 0 ? 180 : clock + 160;
           return {
             el: line,
             j,
@@ -516,31 +572,54 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
     let first = true;
     const introStart = performance.now();
 
-    let rect = run.getBoundingClientRect();
-    let stageW = stage.clientWidth;
-    let stageH = stage.clientHeight;
-    let outroPx = 1;
+    let runTop = run.getBoundingClientRect().top;
+    let runHeight = Math.max(1, run.offsetHeight);
+    let stageW = Math.max(1, stage.clientWidth);
+    let stageH = Math.max(1, stage.clientHeight);
+    let outroPx = Math.max(1, outroEl.offsetHeight);
     let riseBox = { y: 0, h: 1 };
-    let plinthTop = stageH * 0.56;
+    let plinthBaseTop = Math.max(1, stageH - horizonPlinth.offsetHeight);
 
-    const read = () => {
-      rect = run.getBoundingClientRect();
+    const measure = () => {
+      runHeight = Math.max(1, run.offsetHeight);
       stageW = Math.max(1, stage.clientWidth);
       stageH = Math.max(1, stage.clientHeight);
       outroPx = Math.max(1, outroEl.offsetHeight);
+      plinthBaseTop = Math.max(1, stageH - horizonPlinth.offsetHeight);
       if (riseBeat) {
         riseBox = {
           y: riseBeat.el.offsetTop,
           h: Math.max(1, riseBeat.el.offsetHeight),
         };
       }
-      plinthTop = horizonPlinth.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+      const aspect = stageW / stageH;
+      const narrow = stageW <= 640 || aspect < 0.82;
+      const finalSide = narrow ? 16 : Math.min(56, Math.max(24, stageW * 0.035));
+      const finalTop = narrow ? 76 : 92;
+      const finalBottom = stageH * (narrow ? 0.09 : 0.08);
+      put(
+        frameStroke,
+        'inset',
+        `${finalTop.toFixed(1)}px ${finalSide.toFixed(1)}px ${finalBottom.toFixed(1)}px`
+      );
+    };
+
+    measure();
+    const ro = new ResizeObserver(() => {
+      measure();
+      wake();
+    });
+    ro.observe(stage);
+    ro.observe(run);
+
+    const read = () => {
+      runTop = run.getBoundingClientRect().top;
     };
 
     const write = (now: number, dt: number) => {
-      const span = Math.max(1, rect.height - stageH - outroPx);
-      const target = clamp(-rect.top / span);
-      const outroTarget = clamp((-rect.top - span) / outroPx);
+      const span = Math.max(1, runHeight - stageH - outroPx);
+      const target = clamp(-runTop / span);
+      const outroTarget = clamp((-runTop - span) / outroPx);
 
       if (first) {
         cur = target;
@@ -559,50 +638,83 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
       put(progressBar, 'transform', `scaleX(${Math.max(0.02, p).toFixed(4)})`);
 
       // 1) Outer desk/studio plate pushes softly & fades as camera passes through the aperture
-      const bgScale = 1.03 + 0.19 * smooth(clamp(t / 4.2));
+      const bgScale = 1.01 + 0.14 * smooth(clamp(t / 4.8));
       const bgOp = 1 - smooth(clamp((t - 2.6) / 1.9));
-      put(bgPlate, 'transform', `translate3d(0, 0, 0) scale(${bgScale.toFixed(4)})`);
-      put(bgPlate, 'opacity', bgOp.toFixed(3));
+      if (bgOp > 0.005) {
+        put(bgPlate, 'visibility', 'visible');
+        put(bgPlate, 'transform', `translate3d(0, 0, 0) scale(${bgScale.toFixed(4)})`);
+        put(bgPlate, 'opacity', bgOp.toFixed(3));
+      } else {
+        put(bgPlate, 'opacity', '0');
+        put(bgPlate, 'visibility', 'hidden');
+      }
 
       // 2) Architectural Folio Aperture expands past camera lens ("through the frame")
       const apScale = APERTURE_SCALE(t);
       const apOp = 1 - smooth(clamp((t - 3.65) / 1.15));
-      const apDriftX = (isRtl ? 1 : -1) * smooth(clamp(t / 3.8)) * 6;
-      put(
-        aperture,
-        'transform',
-        `translate3d(${apDriftX.toFixed(2)}%, 0, 0) scale(${apScale.toFixed(4)})`
-      );
-      put(aperture, 'opacity', apOp.toFixed(3));
-      put(aperture, 'visibility', apOp < 0.005 ? 'hidden' : 'visible');
+      apActiveRef.current = apOp >= 0.35;
+      if (apOp >= 0.005) {
+        const apDriftX = (isRtl ? 1 : -1) * smooth(clamp(t / 4.5)) * 4.5;
+        put(aperture, 'visibility', 'visible');
+        put(
+          aperture,
+          'transform',
+          `translate3d(${apDriftX.toFixed(2)}%, 0, 0) scale(${apScale.toFixed(4)})`
+        );
+        put(aperture, 'opacity', apOp.toFixed(3));
+      } else {
+        put(aperture, 'opacity', '0');
+        put(aperture, 'visibility', 'hidden');
+      }
 
       // 3) Exhibition gallery spread appears inside the aperture & transitions to wide context
       const galReveal = smooth(clamp((t - 1.2) / 2.2));
-      const galScale = 1.12 - 0.12 * smooth(clamp((t - 2.0) / 5.5));
+      const galScale = 1.05 - 0.05 * smooth(clamp((t - 2.0) / 5.5));
       const galExit = smooth(clamp((t - 6.6) / 1.9));
-      put(
-        gallery,
-        'transform',
-        `translate3d(0, 0, 0) scale(${galScale.toFixed(4)})`
-      );
-      put(gallery, 'opacity', (galReveal * (1 - galExit)).toFixed(3));
+      const galOp = galReveal * (1 - galExit);
+      if (galOp >= 0.005) {
+        put(gallery, 'visibility', 'visible');
+        put(
+          gallery,
+          'transform',
+          `translate3d(0, 0, 0) scale(${galScale.toFixed(4)})`
+        );
+        put(gallery, 'opacity', galOp.toFixed(3));
+      } else {
+        put(gallery, 'opacity', '0');
+        put(gallery, 'visibility', 'hidden');
+      }
 
       // 4) Horizon plinth sweeps across the mid-lower third for the clipped "rise" beat
       const plinthIn = smooth(clamp((t - 4.1) / 1.2));
       const plinthOut = smooth(clamp((t - 7.3) / 1.4));
-      const plinthY = (1 - plinthIn) * 28 + plinthOut * 18;
-      put(horizonPlinth, 'transform', `translate3d(0, ${plinthY.toFixed(2)}vh, 0)`);
-      put(horizonPlinth, 'opacity', (plinthIn * (1 - plinthOut)).toFixed(3));
+      const plinthOp = plinthIn * (1 - plinthOut);
+      const plinthY = (1 - plinthIn) * 14 + plinthOut * 10;
+      const plinthTop = plinthBaseTop + (plinthY / 100) * stageH;
+      if (plinthOp >= 0.005) {
+        put(horizonPlinth, 'visibility', 'visible');
+        put(horizonPlinth, 'transform', `translate3d(0, ${plinthY.toFixed(2)}vh, 0)`);
+        put(horizonPlinth, 'opacity', plinthOp.toFixed(3));
+      } else {
+        put(horizonPlinth, 'opacity', '0');
+        put(horizonPlinth, 'visibility', 'hidden');
+      }
 
       // 5) Final wide framed plate with continuous subtle pull-back settle + outro recede
       const wideIn = smooth(clamp((t - 6.8) / 1.6));
-      const settle = smooth(clamp((p - 0.8) / 0.2));
-      const wideScale = (1 + 0.032 * (1 - settle)) * (1 - 0.028 * o);
-      put(widePlate, 'opacity', wideIn.toFixed(3));
-      put(widePlate, 'transform', `translate3d(0, 0, 0) scale(${wideScale.toFixed(4)})`);
+      if (wideIn >= 0.005) {
+        const settle = smooth(clamp((p - 0.8) / 0.2));
+        const wideScale = (1 + 0.032 * (1 - settle)) * (1 - 0.028 * o);
+        put(widePlate, 'visibility', 'visible');
+        put(widePlate, 'opacity', wideIn.toFixed(3));
+        put(widePlate, 'transform', `translate3d(0, 0, 0) scale(${wideScale.toFixed(4)})`);
+      } else {
+        put(widePlate, 'opacity', '0');
+        put(widePlate, 'visibility', 'hidden');
+      }
 
       // 6) Signature Outro: Stage releases screen edges via clip-path: inset(...)
-      //    transforming the full-bleed stage into a framed editorial plate on the page
+      //    and frameStroke fades/scales cleanly with zero layout writes
       const narrow = stageW <= 640 || stageW / stageH < 0.82;
       const side = (narrow ? 16 : Math.min(56, Math.max(24, stageW * 0.035))) * o;
       const top = (narrow ? 76 : 92) * o;
@@ -612,21 +724,40 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
           ? 'none'
           : `inset(${top.toFixed(1)}px ${side.toFixed(1)}px ${bottom.toFixed(1)}px round 6px)`;
       put(stage, 'clip-path', insetVal);
-      put(
-        frameStroke,
-        'inset',
-        o < 0.001
-          ? '0px'
-          : `${top.toFixed(1)}px ${side.toFixed(1)}px ${bottom.toFixed(1)}px`
-      );
-      put(frameStroke, 'opacity', o.toFixed(3));
+      if (o < 0.001) {
+        put(frameStroke, 'opacity', '0');
+        put(frameStroke, 'visibility', 'hidden');
+      } else {
+        put(frameStroke, 'visibility', 'visible');
+        put(frameStroke, 'opacity', o.toFixed(3));
+        put(frameStroke, 'transform', `scale(${(1 + 0.04 * (1 - o)).toFixed(4)})`);
+      }
 
-      // 7) Cinematic Typography Choreography
+      // 7) Cinematic Typography Choreography (skip offscreen beats completely)
       const since = now - introStart;
       let introLeft = false;
 
       for (const b of beatNodes) {
         const beat = BEATS[b.id];
+
+        // Soft out-of-focus exit (final beat leaves as outro starts)
+        const x =
+          b.id === 'final'
+            ? smooth(clamp(outro / 0.42))
+            : beat.out
+            ? smooth(clamp((p - beat.out[0]) / (beat.out[1] - beat.out[0])))
+            : 0;
+        const op = 1 - x;
+
+        const beforeBeat = b.id !== 'cold' && p < beat.in[0] - 0.015;
+        if (op < 0.008 || beforeBeat) {
+          put(b.el, 'opacity', '0');
+          put(b.el, 'visibility', 'hidden');
+          put(b.el, 'filter', 'none');
+          if (beat.interactive) put(b.el, 'pointer-events', 'none');
+          continue;
+        }
+
         let visible = 0;
         let rising = false;
 
@@ -664,27 +795,19 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
           }
         }
 
-        // Soft out-of-focus exit (final beat leaves as outro starts)
-        const x =
-          b.id === 'final'
-            ? smooth(clamp(outro / 0.42))
-            : beat.out
-            ? smooth(clamp((p - beat.out[0]) / (beat.out[1] - beat.out[0])))
-            : 0;
-        const op = 1 - x;
-
         put(b.el, 'opacity', op.toFixed(3));
         put(
           b.el,
           'transform',
-          x < 0.001
+          x < 0.002
             ? 'none'
             : `translate3d(0, ${(-x * 10).toFixed(2)}px, 0) scale(${(1 + 0.015 * x).toFixed(4)})`
         );
+        const exitBlur = Math.round(x * 5 * 2) / 2;
         put(
           b.el,
           'filter',
-          x < 0.02 || op < 0.01 ? 'none' : `blur(${(x * 7).toFixed(2)}px)`
+          x < 0.04 || op < 0.02 || exitBlur < 0.5 ? 'none' : `blur(${exitBlur.toFixed(1)}px)`
         );
         const isVis = b.id === 'cold' ? op >= 0.01 : op >= 0.01 && visible >= 0.01;
         put(b.el, 'visibility', isVis ? 'visible' : 'hidden');
@@ -709,7 +832,7 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
       }
 
       // Scroll cue fades in cleanly after intro typography, fades out on first scroll
-      const cueIn = easeOut(clamp((since - 900) / 900));
+      const cueIn = easeOut(clamp((since - 1400) / 900));
       if (cueIn < 1) introLeft = true;
       const cueOut = smooth(clamp((p - 0.005) / 0.03));
       const cueOp = cueIn * (1 - cueOut) * 0.88;
@@ -723,6 +846,7 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
     wake();
 
     return () => {
+      ro.disconnect();
       removeScene();
     };
   }, [isRtl, language]);
@@ -752,6 +876,8 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
       {/* Sticky Cinematic Editorial Stage */}
       <div
         ref={stageRef}
+        onPointerMove={isFinePointer ? handleStagePointerMove : undefined}
+        onPointerLeave={isFinePointer ? resetFolioTilt : undefined}
         className="sticky top-0 h-[100svh] overflow-hidden bg-[#141518] text-[#F5F3EE] isolate"
         style={{ contain: 'layout paint' }}
       >
@@ -763,33 +889,90 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
           <img
             src={STUDIO_IMAGES.heroStudio}
             alt=""
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-tr from-[#111214]/95 via-[#141518]/78 to-[#141518]/45 rtl:bg-gradient-to-tl" />
         </div>
 
-        {/* Layer 2: Architectural Open Folio Aperture (pushes toward & past lens) */}
+        {/* Layer 2: Architectural Open Folio Aperture (3D layered deck responsive to pointer) */}
         <div
           ref={apertureRef}
           aria-hidden="true"
           className="absolute inset-0 flex items-center justify-end rtl:justify-start px-6 sm:px-14 lg:px-20 pointer-events-none will-change-transform"
         >
-          <div className="relative w-[min(46vw,520px)] max-md:w-[min(82vw,380px)] aspect-[4/3] rounded-md border border-[#F5F3EE]/30 bg-[#191B1F]/70 shadow-2xl overflow-hidden">
-            {/* Folded Folio Corner Accent */}
-            <div className="absolute top-0 end-0 z-20 w-8 h-8 bg-[#141518] border-b border-s border-[#F5F3EE]/25">
-              <span className="block w-full h-full bg-[#E65A41]/85" />
+          <motion.div
+            style={{
+              transformPerspective: 1200,
+              transformStyle: 'preserve-3d',
+              rotateX: isFinePointer ? rotateX : 0,
+              rotateY: isFinePointer ? rotateY : 0,
+            }}
+            className="relative w-[min(46vw,520px)] max-md:w-[min(82vw,380px)] aspect-[4/3] will-change-transform"
+          >
+            {/* Depth Layer 1 (Back): Archival Index Folio Sheet */}
+            <div
+              className="hidden sm:flex absolute inset-0 rounded-md border border-[#F5F3EE]/16 bg-[#191B1F]/90 shadow-xl items-end justify-between p-3.5"
+              style={{
+                transform: 'translate3d(-14px, 14px, -28px)',
+              }}
+            >
+              <span className="text-[10px] font-mono text-[#A3A6AE] tracking-wider">
+                PORTIVA ARCHIVE
+              </span>
+              <span className="text-[10px] font-mono text-[#E65A41]">
+                02 / 05
+              </span>
             </div>
-            <img
-              src={STUDIO_IMAGES.projectBrand}
-              alt=""
-              className="w-full h-full object-cover opacity-90"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#111214]/80 via-transparent to-[#111214]/25" />
-            <div className="absolute bottom-3 inset-x-4 flex items-center justify-between text-[11px] font-mono text-[#F5F3EE]/85">
-              <span>{t.landing.heroCaptionLeft}</span>
-              <span className="text-[#E65A41]">01 / 05</span>
+
+            {/* Depth Layer 2 (Primary): Framed Folio Showcase Card */}
+            <div
+              className="relative w-full h-full rounded-md border border-[#F5F3EE]/30 bg-[#191B1F]/75 shadow-2xl overflow-hidden"
+              style={{ transform: 'translateZ(0px)' }}
+            >
+              {/* Folded Folio Corner Accent */}
+              <div className="absolute top-0 end-0 z-20 w-8 h-8 bg-[#141518] border-b border-s border-[#F5F3EE]/25">
+                <span className="block w-full h-full bg-[#E65A41]/85" />
+              </div>
+              <img
+                src={STUDIO_IMAGES.projectBrand}
+                alt=""
+                decoding="async"
+                className="w-full h-full object-cover opacity-90"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111214]/82 via-transparent to-[#111214]/25" />
+
+              {/* Subtle coated-stock pointer light sheen */}
+              {isFinePointer && (
+                <motion.div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background: sheenBackground,
+                    opacity: sheenOpacity,
+                  }}
+                />
+              )}
+
+              <div className="absolute bottom-3 inset-x-4 flex items-center justify-between text-[11px] font-mono text-[#F5F3EE]/85">
+                <span>{t.landing.heroCaptionLeft}</span>
+                <span className="text-[#E65A41]">01 / 05</span>
+              </div>
             </div>
-          </div>
+
+            {/* Depth Layer 3 (Front): Floating Editorial Metadata Plate */}
+            <div
+              className="hidden sm:flex absolute -top-3.5 -start-4 z-30 items-center gap-2 rounded border border-[#F5F3EE]/25 bg-[#141518]/92 px-3 py-1.5 shadow-xl"
+              style={{
+                transform: 'translateZ(26px)',
+              }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E65A41]" />
+              <span className="text-[10px] font-mono font-semibold tracking-wider text-[#F5F3EE]">
+                EDITION · LTR / RTL
+              </span>
+            </div>
+          </motion.div>
         </div>
 
         {/* Layer 3: Inside Exhibition Spread */}
@@ -801,6 +984,7 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
           <img
             src={STUDIO_IMAGES.projectFintech}
             alt=""
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#111214]/92 via-[#141518]/74 to-[#111214]/45 rtl:bg-gradient-to-l" />
@@ -832,6 +1016,7 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
               <img
                 src={STUDIO_IMAGES.projectSpatial}
                 alt=""
+                decoding="async"
                 className="w-full h-full object-cover opacity-80"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#111214]/85 via-transparent to-transparent" />
@@ -848,6 +1033,7 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
           <img
             src={STUDIO_IMAGES.projectBrand}
             alt=""
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#111214]/94 via-[#141518]/72 to-[#141518]/55" />
@@ -861,6 +1047,7 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
               <img
                 src={STUDIO_IMAGES.heroStudio}
                 alt=""
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -925,28 +1112,27 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 mb-5">
-                <button
-                  type="button"
+                <StudioButton
                   onClick={onCreateClick}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-md text-sm font-semibold bg-[#C83E26] text-white hover:bg-[#B0321C] dark:bg-[#E65A41] dark:text-[#111214] dark:hover:bg-[#D44B33] transition-colors cursor-pointer whitespace-nowrap shadow-lg"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-4 h-4 transition-transform duration-150 group-hover:rotate-90" />
                   {t.landing.primaryCta}
-                </button>
-                <Link
+                </StudioButton>
+                <MagneticLink
                   to="/dashboard"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-md text-sm font-semibold border border-[#F5F3EE]/25 bg-[#191B1F]/80 backdrop-blur-sm text-[#F5F3EE] hover:bg-[#22252A] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-md text-sm font-semibold border border-[#F5F3EE]/25 bg-[#191B1F]/92 text-[#F5F3EE] hover:bg-[#22252A] transition-colors whitespace-nowrap"
                 >
                   {t.landing.secondaryCta}
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-                </Link>
+                  <ArrowRight className="w-4 h-4 rtl:rotate-180 transition-transform duration-150 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                </MagneticLink>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[#F5F3EE]/20 bg-[#141518]/80 text-xs font-semibold text-[#F5F3EE] hover:bg-[#22252A] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[#F5F3EE]/20 bg-[#141518]/80 text-xs font-semibold text-[#F5F3EE] hover:bg-[#22252A] hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E65A41] transition-all duration-150 cursor-pointer whitespace-nowrap"
                 >
                   {theme === 'dark' ? (
                     <>
@@ -963,7 +1149,7 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
                 <button
                   type="button"
                   onClick={toggleLanguage}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[#F5F3EE]/20 bg-[#141518]/80 text-xs font-semibold text-[#F5F3EE] hover:bg-[#22252A] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[#F5F3EE]/20 bg-[#141518]/80 text-xs font-semibold text-[#F5F3EE] hover:bg-[#22252A] hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E65A41] transition-all duration-150 cursor-pointer whitespace-nowrap"
                 >
                   <Globe className="w-3.5 h-3.5 text-[#E65A41]" />
                   {language === 'en' ? t.controls.langAr : t.controls.langEn}
@@ -1038,17 +1224,16 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
+                <StudioButton
                   onClick={onCreateClick}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-[#C83E26] text-white hover:bg-[#B0321C] dark:bg-[#E65A41] dark:text-[#111214] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-4 h-4 transition-transform duration-150 group-hover:rotate-90" />
                   {t.landing.primaryCta}
-                </button>
+                </StudioButton>
                 <a
                   href="#templates"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold border border-[#F5F3EE]/25 bg-[#191B1F]/80 text-[#F5F3EE] hover:bg-[#22252A] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold border border-[#F5F3EE]/25 bg-[#191B1F]/80 text-[#F5F3EE] hover:bg-[#22252A] hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E65A41] transition-all duration-150 whitespace-nowrap"
                 >
                   {t.nav.templates}
                 </a>
@@ -1072,13 +1257,15 @@ function ScrollFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
   );
 }
 
-export function EditorialFolioHero({ onCreateClick }: EditorialFolioHeroProps) {
+export const EditorialFolioHero = React.memo(function EditorialFolioHero({
+  onCreateClick,
+}: EditorialFolioHeroProps) {
   const reduced = useReducedMotionPref();
   return reduced ? (
     <FolioStillHero onCreateClick={onCreateClick} />
   ) : (
     <ScrollFolioHero onCreateClick={onCreateClick} />
   );
-}
+});
 
 export default EditorialFolioHero;

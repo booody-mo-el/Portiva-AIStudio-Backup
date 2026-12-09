@@ -13,7 +13,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import { PortfolioRecord, PortfolioSectionKey, ProjectItem } from '../../types/portfolio';
 import { StudioImage } from '../common/StudioImage';
-import { STUDIO_EASE } from '../common/MotionPrimitives';
+import { FolioTilt3D, MOTION_TIMING, STUDIO_EASE } from '../common/MotionPrimitives';
 
 export type PreviewViewport = 'desktop' | 'tablet' | 'mobile';
 
@@ -205,7 +205,7 @@ export function PortfolioRenderer({
         {contact.email && (
           <a
             href={`mailto:${contact.email}`}
-            className="text-xs font-semibold px-3.5 py-2 rounded-md whitespace-nowrap shrink-0 transition-transform hover:scale-[1.02]"
+            className="text-xs font-semibold px-3.5 py-2 rounded-md whitespace-nowrap shrink-0 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E26]"
             style={{
               backgroundColor: customization.accentColor,
               color: accentTextColor,
@@ -343,14 +343,14 @@ export function PortfolioRenderer({
               {contact.email && (
                 <a
                   href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold transition-transform hover:scale-[1.02]"
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E26]"
                   style={{
                     backgroundColor: customization.accentColor,
                     color: accentTextColor,
                   }}
                 >
                   {contact.ctaLabel || labels.contact}
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               )}
               {personal.resumeUrl && (
@@ -458,10 +458,12 @@ export function PortfolioRenderer({
 
               <div className={`grid gap-6 ${projectColsClass}`}>
                 {projects.map((project, idx) => (
-                  <article
+                  <FolioTilt3D
                     key={project.id}
+                    maxTilt={3.5}
+                    disabled={isMobile}
                     onClick={() => setSelectedProject(project)}
-                    className="group rounded-xl border overflow-hidden cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 flex flex-col print-avoid-break"
+                    className="group rounded-xl border overflow-hidden cursor-pointer transition-shadow duration-200 hover:shadow-lg flex flex-col print-avoid-break"
                     style={{
                       backgroundColor: surface.card,
                       borderColor: surface.border,
@@ -538,7 +540,7 @@ export function PortfolioRenderer({
                         </div>
                       )}
                     </div>
-                  </article>
+                  </FolioTilt3D>
                 ))}
               </div>
             </div>
@@ -908,7 +910,7 @@ export function PortfolioRenderer({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: MOTION_TIMING.modalBackdrop, ease: STUDIO_EASE }}
             onClick={() => setSelectedProject(null)}
             className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 no-print"
           >
@@ -916,7 +918,7 @@ export function PortfolioRenderer({
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
-              transition={{ duration: 0.2, ease: STUDIO_EASE }}
+              transition={{ duration: MOTION_TIMING.modalSurface, ease: STUDIO_EASE }}
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-2xl rounded-2xl border overflow-hidden shadow-2xl"
               style={{

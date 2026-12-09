@@ -36,6 +36,12 @@
     scroll-behavior: smooth;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   html[dir="rtl"] {
     font-family: var(--font-arabic);
   }

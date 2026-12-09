@@ -37,8 +37,8 @@ export interface WordCurtainWipeProps {
 export function WordCurtainWipe({
   text,
   delay = 0,
-  wordStagger = 0.085,
-  duration = 0.54,
+  wordStagger = 0.06,
+  duration = 0.55,
   curtainColor = '#C83E26',
   accentWordIndex,
   accentClassName = 'text-[#C83E26]',
@@ -112,8 +112,8 @@ export function WordCurtainWipe({
               transition={
                 isExiting
                   ? {
-                      duration: duration * 0.68,
-                      delay: idx * 0.035,
+                      duration: duration * 0.45,
+                      delay: idx * 0.025,
                       ease: EDITORIAL_CURTAIN_EASE,
                     }
                   : {
@@ -123,12 +123,12 @@ export function WordCurtainWipe({
                         ease: EDITORIAL_CURTAIN_EASE,
                       },
                       y: {
-                        duration: duration * 1.15,
+                        duration: duration * 1.1,
                         delay: wordDelay + duration * 0.14,
                         ease: EDITORIAL_SETTLE_EASE,
                       },
                       opacity: {
-                        duration: 0.12,
+                        duration: 0.22,
                         delay: wordDelay + duration * 0.1,
                       },
                     }

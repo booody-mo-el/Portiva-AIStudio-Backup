@@ -54,6 +54,36 @@ export const TRANSLATIONS = {
         { value: 'RTL / LTR', label: 'Native Bilingual Engine' },
         { value: '100%', label: 'Local IndexedDB Autosave' },
       ],
+      orbitWorkflow: {
+        eyebrow: 'Workflow Architecture',
+        heading: 'From first idea to your portfolio.',
+        subheading:
+          'Everything you need to turn your experience into a compelling professional identity.',
+        playLabel: 'Play',
+        pauseLabel: 'Pause',
+        stages: [
+          {
+            step: '01',
+            label: 'CHOOSE',
+            desc: 'Select your portfolio direction and template.',
+          },
+          {
+            step: '02',
+            label: 'CREATE',
+            desc: 'Add projects, skills, experience, and personal information.',
+          },
+          {
+            step: '03',
+            label: 'REFINE',
+            desc: 'Customize the layout, typography, and visual identity.',
+          },
+          {
+            step: '04',
+            label: 'PUBLISH',
+            desc: 'Generate and share your professional portfolio.',
+          },
+        ],
+      },
       storyEyebrow: 'How Portiva Frames Your Work',
       storyHeading: 'From raw draft to publication-grade dossier in three deliberate stages.',
       storyStages: [
@@ -330,6 +360,36 @@ export const TRANSLATIONS = {
         { value: 'RTL / LTR', label: 'محرك عربي وإنجليزي أصيل' },
         { value: '100%', label: 'حفظ محلي IndexedDB' },
       ],
+      orbitWorkflow: {
+        eyebrow: 'بنية مسار العمل',
+        heading: 'من الفكرة الأولى إلى معرضك المتكامل.',
+        subheading:
+          'كل ما تحتاجه لتحويل خبرتك إلى هوية مهنية متميزة.',
+        playLabel: 'تشغيل',
+        pauseLabel: 'إيقاف',
+        stages: [
+          {
+            step: '01',
+            label: 'اختر',
+            desc: 'حدد توجه معرضك والقالب المعماري المناسب.',
+          },
+          {
+            step: '02',
+            label: 'أنشئ',
+            desc: 'أضف مشاريعك ومهاراتك وخبراتك ومعلوماتك الشخصية.',
+          },
+          {
+            step: '03',
+            label: 'صقِّل',
+            desc: 'خصّص التخطيط والخطوط والهوية البصرية بدقة.',
+          },
+          {
+            step: '04',
+            label: 'انشر',
+            desc: 'صدّر معرضك المهني وشاركه فوراً.',
+          },
+        ],
+      },
       storyEyebrow: 'كيف تؤطّر بورتيفا أعمالك',
       storyHeading: 'من مسودة أولية إلى ملف مهني بمعايير النشر في ثلاث مراحل مدروسة.',
       storyStages: [

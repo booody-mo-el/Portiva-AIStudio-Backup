@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  MOTION_TIMING,
   PageTransition,
   STUDIO_EASE,
   StaggerCard,
@@ -351,7 +352,7 @@ export function DashboardPage() {
                 {filtered.map((pf) => (
                   <StaggerCard
                     key={pf.id}
-                    className="rounded-lg border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] overflow-hidden flex flex-col justify-between transition-colors hover:border-[#4B5058]/50 dark:hover:border-[#A3A6AE]/40"
+                    className="rounded-lg border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-[#4B5058]/50 dark:hover:border-[#A3A6AE]/40 hover:shadow-md"
                   >
                     {/* Visual Preview Strip */}
                     <div
@@ -468,6 +469,7 @@ export function DashboardPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: MOTION_TIMING.modalBackdrop, ease: STUDIO_EASE }}
               onClick={() => setDeleteTarget(null)}
               className="fixed inset-0 z-50 bg-[#141518]/60 backdrop-blur-xs flex items-center justify-center p-4"
             >
@@ -475,7 +477,7 @@ export function DashboardPage() {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                transition={{ duration: MOTION_TIMING.modalSurface, ease: STUDIO_EASE }}
                 onClick={(e) => e.stopPropagation()}
                 className="w-full max-w-md rounded-lg border border-[#E2DFD7] dark:border-[#2C3037] bg-[#FFFFFF] dark:bg-[#191B1F] p-6 shadow-2xl"
               >
